@@ -19,7 +19,7 @@ holdings that funds report later in SEC Form N-PORT.
 | `exp/exp5.py` | Peer-ranking accuracy, development sample | s. 4.1, Tables 4-5 |
 | `exp/exp6.py` | Peer-ranking accuracy, held-out sample; disagreements; earlier holdings | s. 4.1.4 |
 | `exp/exp7.py` | Later overlap of the least-similar peer | s. 4.2, Tables 9-11, Figures 3-4 |
-| `exp/exp8.py` | OLS forecasts of the amount of later overlap | s. 5, Tables 12-17, Figure 5 |
+| `exp/exp8.py` | OLS forecasts of the amount of later overlap | s. 5, Tables 12-18, Figure 6 |
 | `exp/exp9.py` | Spline-ridge forecasts and sensitivity checks | Appendix E |
 | `exp/exp10.py` | Concentration of two-fund portfolios | Appendix D, Tables 20-22 |
 

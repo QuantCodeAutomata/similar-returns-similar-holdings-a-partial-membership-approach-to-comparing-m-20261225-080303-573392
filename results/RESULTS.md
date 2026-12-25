@@ -1066,6 +1066,7 @@ Held-out 2025 Q1 values quoted in Appendix D.2 (size-and-industry):
 
 ## Not reproduced
 
+- Figure 5 (a diagram of which fund pairs enter the three forecast evaluations) is not drawn.
 - Figures 7 and 8 (latent return patterns) are not drawn. The paper publishes no numerical profile values, and profile labels are arbitrary.
 - Figure 9 (fund-by-fund PM and Sharpe weights for the 155 held-out funds) is not drawn; `exp4_largest_weights.png` covers the comparison of Figure 10.
 - The MAE cells of the forecast tables are computed (`exp8_forecasts.csv`, `exp9_forecasts.csv`) but not compared with the paper value by value.
