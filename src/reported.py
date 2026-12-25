@@ -247,6 +247,11 @@ def column(measure: str, quarter: str) -> int:
     return COLUMNS.index((measure, quarter))
 
 
+def count_verdict(value: int, paper: int) -> str:
+    """Sample counts are exact results of the paper."""
+    return "reproduced" if value == paper else "not reproduced"
+
+
 def verdict(value: float, paper: float) -> str:
     """'reproduced' within 10% of the paper's value with the same sign, 'not reproduced'
     beyond 50% or with the opposite sign, otherwise 'partially reproduced'."""

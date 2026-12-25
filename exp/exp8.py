@@ -128,6 +128,7 @@ def main() -> None:
     pairs = held_out_forecasts()
     tables.save({
         "exp8_fitting": forecast_data.fitting_summary(),
+        "exp8_coefficients": forecast_data.coefficient_table(),
         "exp8_fitting_set_sensitivity": forecast_data.fitting_set_sensitivity(METHOD),
         "exp8_forecasts": table,
         "exp8_paper_k_forecasts": forecast_data.forecast_table(METHOD, paper_k=True),

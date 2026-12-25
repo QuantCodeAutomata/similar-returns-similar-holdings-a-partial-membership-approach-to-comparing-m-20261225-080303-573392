@@ -20,9 +20,9 @@ CASE_PAIRS = (  # (focal, peer, printed PM similarity, printed long-only Sharpe 
 CASE_LARGEST_WEIGHT = {"SAGAX": 70.0, "BPTRX": 31.7, "GREIX": 64.0, "STSEX": 54.0}
 
 
-def point_estimates(period: str) -> pd.DataFrame:
+def point_estimates(period: str, n_patterns: int | None = None) -> pd.DataFrame:
     """Funds x K posterior-mean membership weights of the held-out funds."""
-    tau = peers.heldout_tau(period)
+    tau = peers.heldout_tau(period, n_patterns)
     return pd.DataFrame(tau.mean(axis=1), index=peers.window_returns(period, "held_out").index)
 
 
@@ -72,11 +72,11 @@ def mean_weight_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def case_table() -> pd.DataFrame:
+def case_table(n_patterns: int | None = None) -> pd.DataFrame:
     """Similarity scores and largest weights of the paper's example funds (decision date 2025)."""
-    pm = peers.pm_scores("eval_2025", "held_out")
+    pm = peers.pm_scores("eval_2025", "held_out", n_patterns)
     sharpe = peers.style_scores("eval_2025", "held_out")["sharpe"]
-    estimates = point_estimates("eval_2025")
+    estimates = point_estimates("eval_2025", n_patterns)
     rows = []
     for focal, peer, paper_pm, paper_sharpe in CASE_PAIRS:
         rows.append(_case(f"{focal}/{peer}", "pm_similarity", pm.loc[focal, peer], paper_pm))
@@ -115,7 +115,8 @@ def plot_largest_weights() -> None:
 def main() -> None:
     argparse.ArgumentParser(description=__doc__).parse_args()
     config.RESULTS_DIR.mkdir(exist_ok=True)
-    outputs = {"exp4_summary": summary_table(), "exp4_mean_weights": mean_weight_table(), "exp4_cases": case_table()}
+    outputs = {"exp4_summary": summary_table(), "exp4_mean_weights": mean_weight_table(), "exp4_cases": case_table(),
+               "exp4_paper_k_cases": case_table(reported.SELECTED_K["eval_2025"])}
     for name, table in outputs.items():
         table.to_csv(config.RESULTS_DIR / f"{name}.csv", index=False, float_format="%.6g")
         print(f"\n{name}\n{table.to_string(index=False)}")

@@ -33,10 +33,10 @@ def claims(table: pd.DataFrame, earlier: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def percentiles() -> tuple[pd.DataFrame, np.ndarray]:
+def percentiles(n_patterns: int | None = None) -> tuple[pd.DataFrame, np.ndarray]:
     """One row per (focal, peer): PM and long-only Sharpe percentiles (Eq. 7) and later overlap."""
     overlap = tables.later_array(PERIOD, QUARTER, "group", "held_out")
-    scores = peers.ranking_scores(PERIOD, "held_out")
+    scores = peers.ranking_scores(PERIOD, "held_out", n_patterns)
     pm = ranking.percentile_of_ranks(scores["pm"], overlap)
     sharpe = ranking.percentile_of_ranks(scores["sharpe"], overlap)
     focal, peer = np.nonzero(~np.isnan(overlap))
@@ -115,6 +115,7 @@ def main() -> None:
         "exp6_claims": claims(ranking_results, earlier),
         "exp6_pm_k_sensitivity": tables.pm_k_sensitivity("held_out"),
         "exp6_disagreement_cases": disagreement_table(frame),
+        "exp6_paper_k_disagreement_cases": disagreement_table(percentiles(reported.SELECTED_K[PERIOD])[0]),
         "exp6_disagreement_summary": disagreement_summary(frame),
     })
     plots.accuracy_bars(ranking_results, "held_out", "exp6_accuracy.png")

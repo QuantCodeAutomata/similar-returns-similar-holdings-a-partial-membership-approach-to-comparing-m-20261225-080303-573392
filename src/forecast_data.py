@@ -67,6 +67,25 @@ def fitting_summary() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def coefficient_table() -> pd.DataFrame:
+    """OLS coefficients of the conventional regressions with and without the PM score (s. 5);
+    ``period`` names the forecast window, ``K`` the number of profiles behind the PM score."""
+    rows = []
+    for period, measure in ((p, m) for p in FIT_OF for m in peers.MEASURES):
+        for paper_k in (False, True):
+            fitting = fitting_pairs(period, measure, paper_k=paper_k)
+            for model in ("conventional", "conventional_pm"):
+                columns = list(forecasting.MODELS[model])
+                design = np.column_stack([np.ones(len(fitting)), fitting[columns].to_numpy()])
+                beta = np.linalg.lstsq(design, fitting["overlap"].to_numpy(), rcond=None)[0]
+                rows += [
+                    {"period": period, "measure": measure, "K": "paper" if paper_k else "selected",
+                     "model": model, "term": term, "coefficient": value}
+                    for term, value in zip(["intercept", *columns], beta)
+                ]
+    return pd.DataFrame(rows)
+
+
 def fitting_set_sensitivity(method: str) -> pd.DataFrame:
     """Dec. 2025 forecasts fitted with all March 2023 reports and without the funds in the config."""
     period, quarter = "eval_2025", "2026Q1"

@@ -1,13 +1,13 @@
 sample,measure,quarter,funds,paper_funds,funds_verdict,pairs,paper_pairs,pairs_verdict,mean_overlap_pct
-development,group,2025Q1,137,138,reproduced,3249,3299,reproduced,26.3507
-development,group,2025Q2,137,138,reproduced,3214,3265,reproduced,26.1112
-development,group,2026Q1,135,136,reproduced,3146,3157,reproduced,26.4257
+development,group,2025Q1,137,138,not reproduced,3249,3299,not reproduced,26.3507
+development,group,2025Q2,137,138,not reproduced,3214,3265,not reproduced,26.1112
+development,group,2026Q1,135,136,not reproduced,3146,3157,not reproduced,26.4257
 development,stock,2025Q1,144,144,reproduced,3394,3394,reproduced,7.8521
 development,stock,2025Q2,142,142,reproduced,3293,3293,reproduced,7.8705
 development,stock,2026Q1,140,140,reproduced,3221,3221,reproduced,8.4576
-held_out,group,2025Q1,152,155,reproduced,3518,3681,reproduced,26.2407
-held_out,group,2025Q2,148,154,reproduced,3000,3290,reproduced,26.0829
-held_out,group,2026Q1,143,141,reproduced,2997,2917,reproduced,25.1386
+held_out,group,2025Q1,152,155,not reproduced,3518,3681,not reproduced,26.2407
+held_out,group,2025Q2,148,154,not reproduced,3000,3290,not reproduced,26.0829
+held_out,group,2026Q1,143,141,not reproduced,2997,2917,not reproduced,25.1386
 held_out,stock,2025Q1,164,164,reproduced,4128,4128,reproduced,7.2186
 held_out,stock,2025Q2,161,161,reproduced,3623,3623,reproduced,7.6912
 held_out,stock,2026Q1,147,147,reproduced,3163,3163,reproduced,7.7453

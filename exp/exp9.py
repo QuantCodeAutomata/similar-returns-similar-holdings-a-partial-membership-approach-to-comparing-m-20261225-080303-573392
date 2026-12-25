@@ -112,7 +112,7 @@ def main() -> None:
     table = forecast_data.forecast_table(METHOD)
     changes = forecast_data.pm_changes(table)
     both = pd.concat([forecast_data.pm_changes(forecast_data.forecast_table("ols")), changes], ignore_index=True)
-    chains = chain_sensitivity(METHOD)
+    chains = pd.concat([chain_sensitivity(m) for m in forecasting.METHODS], ignore_index=True)
     family_runs = pd.concat([family_sensitivity(m) for m in forecasting.METHODS], ignore_index=True)
     tables.save({
         "exp9_forecasts": table,

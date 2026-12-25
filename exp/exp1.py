@@ -65,7 +65,7 @@ def sample_summary(families: pd.DataFrame) -> pd.DataFrame:
             paper[f"complete_funds_{period}"] = funds
         rows += [
             {"sample": sample, "quantity": name, "value": value, "paper": paper[name],
-             "verdict": reported.verdict(value, paper[name])}
+             "verdict": reported.count_verdict(value, paper[name])}
             for name, value in values.items()
         ]
     return pd.DataFrame(rows)
@@ -82,8 +82,8 @@ def eligibility() -> pd.DataFrame:
             paper_funds, paper_pairs = reported.FUNDS[sample][position], reported.PAIRS[sample][position]
             rows.append({
                 "sample": sample, "measure": measure, "quarter": quarter,
-                "funds": funds, "paper_funds": paper_funds, "funds_verdict": reported.verdict(funds, paper_funds),
-                "pairs": pairs, "paper_pairs": paper_pairs, "pairs_verdict": reported.verdict(pairs, paper_pairs),
+                "funds": funds, "paper_funds": paper_funds, "funds_verdict": reported.count_verdict(funds, paper_funds),
+                "pairs": pairs, "paper_pairs": paper_pairs, "pairs_verdict": reported.count_verdict(pairs, paper_pairs),
                 "mean_overlap_pct": 100.0 * float(np.nanmean(overlap)),
             })
     return pd.DataFrame(rows)
