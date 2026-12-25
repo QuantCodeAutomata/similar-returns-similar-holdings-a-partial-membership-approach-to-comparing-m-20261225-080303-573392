@@ -190,7 +190,7 @@ def _update_scales(zz, cross, gram, q, a, log_g, log_rho, step, joint_step, adap
 
 
 @numba.njit(cache=True)
-def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target):
+def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target, init_tau):
     """One chain; returns the retained draws (beta, a, log rho, tau, q, log-likelihood)."""
     np.random.seed(seed)
     n, n_months = z.shape
@@ -204,12 +204,14 @@ def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target)
     a = np.ones(k_num)
     log_rho = np.zeros(k_num)
     log_g = np.empty((n, k_num))
+    q = np.empty(n)
+    lam_start = np.linalg.lstsq(init_tau, z)[0]
     for i in range(n):
         for k in range(k_num):
-            log_g[i, k] = np.log(np.random.gamma(1.0, 1.0) + 1e-12)
-    q = np.empty(n)
-    for i in range(n):
-        q[i] = 1.0 / max(np.var(z[i]), 1e-8)
+            # Gamma latents with mean sum K, proportional to the starting memberships.
+            log_g[i, k] = np.log(k_num * init_tau[i, k] + 0.01)
+        residual = z[i] - init_tau[i] @ lam_start
+        q[i] = 1.0 / max(np.var(residual), 1e-2)
     lam = np.zeros((k_num, n_months))
     step_g = np.full((n, k_num), steps[0])
     step_a = np.full(k_num, steps[1])
@@ -272,6 +274,37 @@ def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target)
     return out_beta, out_a, out_log_rho, out_tau, out_q, out_loglik
 
 
+def _project_simplex(v: np.ndarray) -> np.ndarray:
+    """Euclidean projection of each row of ``v`` onto the probability simplex."""
+    ordered = -np.sort(-v, axis=1)
+    cumulative = np.cumsum(ordered, axis=1) - 1.0
+    support = (ordered - cumulative / np.arange(1, v.shape[1] + 1) > 0).sum(axis=1)
+    threshold = cumulative[np.arange(len(v)), support - 1] / support
+    return np.clip(v - threshold[:, None], 0.0, None)
+
+
+def archetypal_memberships(z: np.ndarray, n_patterns: int, seed: int) -> np.ndarray:
+    """Simplex-constrained least-squares memberships, the starting point of a chain.
+
+    Minimises ||z - tau lambda||^2 by alternating a least-squares update of the
+    patterns with projected-gradient steps on the memberships, from random starts.
+    Chains started from random memberships can stay in minor posterior modes.
+    """
+    rng = np.random.default_rng(seed)
+    best_rss, best_tau = np.inf, None
+    for _ in range(config.INIT_STARTS):
+        tau = rng.dirichlet(np.ones(n_patterns), size=len(z))
+        for _ in range(config.INIT_ITERATIONS):
+            lam = np.linalg.lstsq(tau, z, rcond=None)[0]
+            step = 1.0 / np.linalg.eigvalsh(lam @ lam.T)[-1]
+            for _ in range(3):
+                tau = _project_simplex(tau - step * (tau @ lam - z) @ lam.T)
+        rss = ((tau @ lam - z) ** 2).sum()
+        if rss < best_rss:
+            best_rss, best_tau = rss, tau
+    return best_tau
+
+
 def run_chain(
     z: np.ndarray, n_patterns: int, seed: int, n_iter: int = config.N_ITERATIONS,
     burn: int = config.N_BURN_IN, thin: int = config.THIN,
@@ -286,8 +319,9 @@ def run_chain(
         config.PRIOR_A_SHAPE, config.PRIOR_A_RATE, config.PRIOR_LOG_RHO_SD,
         config.PRIOR_Q_SHAPE, config.PRIOR_Q_RATE, config.PRIOR_BETA_SD,
     )
+    init_tau = np.ascontiguousarray(archetypal_memberships(z, n_patterns, seed))
     beta, a, log_rho, tau, q, loglik = _run_chain(
-        z, basis, n_patterns, n_iter, burn, thin, seed, steps, priors, config.TARGET_ACCEPTANCE
+        z, basis, n_patterns, n_iter, burn, thin, seed, steps, priors, config.TARGET_ACCEPTANCE, init_tau
     )
     return {"lambda": beta @ basis.T, "a": a, "rho": np.exp(log_rho), "tau": tau, "q": q, "loglik": loglik}
 

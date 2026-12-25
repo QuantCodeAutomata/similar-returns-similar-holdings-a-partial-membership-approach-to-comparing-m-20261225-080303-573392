@@ -1,0 +1,35 @@
+sample,family,portfolios,complete_eval_2024,complete_eval_2025
+development,Allspring,12,11,11
+development,American Century,12,12,12
+development,Ariel,1,1,1
+development,Calvert,3,3,2
+development,DWS,10,10,10
+development,Dimensional,10,10,10
+development,Dodge & Cox,1,1,1
+development,Franklin Templeton,12,12,12
+development,Hartford,12,12,12
+development,Invesco,12,12,12
+development,JPMorgan,12,10,10
+development,Lord Abbett,12,12,12
+development,Neuberger Berman,9,9,9
+development,Schwab,6,6,6
+development,T. Rowe Price,12,12,12
+development,Victory / USAA,12,12,12
+held_out,AB,12,12,12
+held_out,Baron,10,10,10
+held_out,BlackRock,6,6,6
+held_out,Columbia,12,12,12
+held_out,Fidelity,12,12,11
+held_out,Goldman Sachs,12,11,11
+held_out,Janus Henderson,12,12,12
+held_out,MFS,12,12,12
+held_out,Macquarie,9,5,5
+held_out,Natixis,4,4,4
+held_out,Nuveen / TIAA,12,12,11
+held_out,PGIM,4,4,4
+held_out,Parnassus,4,4,4
+held_out,Pioneer,9,9,0
+held_out,Principal,12,12,5
+held_out,SEI,12,12,12
+held_out,Vanguard,12,12,12
+held_out,Virtus,12,12,12

@@ -12,6 +12,14 @@ RANKING_METRICS = ("accuracy", "spearman", *(f"top{x}" for x in config.TOP_X))
 RETURN_METHODS = ("pm", "sharpe", "signed_sharpe", "correlation", "random")
 
 
+def save(outputs: dict[str, pd.DataFrame]) -> None:
+    """Write each table to results/<name>.csv and print it."""
+    config.RESULTS_DIR.mkdir(exist_ok=True)
+    for name, table in outputs.items():
+        table.to_csv(config.RESULTS_DIR / f"{name}.csv", index=False, float_format="%.6g")
+        print(f"\n{name}\n{table.to_string(index=False)}")
+
+
 def cells():
     """Yield (measure, quarter, PM window) in the column order of the paper's tables."""
     for measure, quarter in reported.COLUMNS:
@@ -168,3 +176,18 @@ def earlier_concentration_table() -> pd.DataFrame:
                 "held_out", measure, quarter, method, ranking.least_similar(scores, later), weights, paper_of,
             ))
     return pd.DataFrame(rows)
+
+
+def claim_rows(table: pd.DataFrame, metric: str, method: str, claim: str, lowest: bool = False) -> list[dict]:
+    """Per measure and quarter, whether ``method`` is strictly best on ``metric`` among the table's methods."""
+    rows = []
+    for measure, quarter in reported.COLUMNS:
+        cell = table[(table["measure"] == measure) & (table["quarter"] == quarter) & (table["metric"] == metric)]
+        values = cell.set_index("method")["value"]
+        others = values.drop(method)
+        holds = values[method] < others.min() if lowest else values[method] > others.max()
+        rows.append({
+            "claim": claim, "measure": measure, "quarter": quarter, "holds": bool(holds),
+            "leader": values.idxmin() if lowest else values.idxmax(),
+        })
+    return rows

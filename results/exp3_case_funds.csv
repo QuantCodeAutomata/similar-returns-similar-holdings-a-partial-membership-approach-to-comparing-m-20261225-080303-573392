@@ -1,0 +1,6 @@
+ticker,etf,value,paper,verdict
+CSMIX,IWN,84.201,82,reproduced
+CSMIX,IWO,4.29683,6,partially reproduced
+CSMIX,XLY,8.66242,10,partially reproduced
+BPTRX,XLY,100,100,reproduced
+GREIX,VNQ,85.6156,85,reproduced

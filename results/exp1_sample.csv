@@ -1,0 +1,9 @@
+sample,quantity,value,paper,verdict
+development,families,16,16,reproduced
+development,portfolios,148,148,reproduced
+development,complete_funds_eval_2024,145,145,reproduced
+development,complete_funds_eval_2025,144,144,reproduced
+held_out,families,18,18,reproduced
+held_out,portfolios,178,178,reproduced
+held_out,complete_funds_eval_2024,173,173,reproduced
+held_out,complete_funds_eval_2025,155,155,reproduced

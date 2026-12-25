@@ -1,0 +1,9 @@
+period,sample,variant,funds,max_abs_sum_error,min_weight,mean_positive_weights,mean_largest_weight,mean_gross_exposure,median_r_squared,intercept_identity_gap
+eval_2024,development,long_only,145,3.33067e-16,0,6.9931,0.520445,1,0.97967,
+eval_2024,development,signed,145,8.74856e-14,-7.06186,10.2621,1.35018,5.72007,0.992847,
+eval_2024,held_out,long_only,173,2.22045e-16,0,6.68208,0.556885,1,0.976242,4.54747e-13
+eval_2024,held_out,signed,173,1.50324e-13,-6.92863,10.1503,2.05914,8.49613,0.990836,
+eval_2025,development,long_only,144,2.22045e-16,0,6.97222,0.527689,1,0.974163,
+eval_2025,development,signed,144,3.24185e-14,-5.12024,10.0833,1.1622,5.06254,0.990991,
+eval_2025,held_out,long_only,155,3.33067e-16,0,6.45161,0.533313,1,0.954428,1.13687e-13
+eval_2025,held_out,signed,155,4.19664e-14,-4.77431,9.90323,1.62085,7.49479,0.985198,

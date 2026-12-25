@@ -1,0 +1,13 @@
+sample,quarter,measure,funds_with_report,funds_meeting_coverage,median_coverage
+development,2025Q1,group,145,137,0.9339
+development,2025Q1,stock,145,144,0.9616
+held_out,2025Q1,group,166,152,0.9389
+held_out,2025Q1,stock,166,164,0.9760
+development,2025Q2,group,145,137,0.9384
+development,2025Q2,stock,145,142,0.9594
+held_out,2025Q2,group,163,148,0.9388
+held_out,2025Q2,stock,163,161,0.9717
+development,2026Q1,group,144,135,0.9393
+development,2026Q1,stock,144,140,0.9607
+held_out,2026Q1,group,159,151,0.9337
+held_out,2026Q1,stock,159,155,0.9549
