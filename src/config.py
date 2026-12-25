@@ -75,6 +75,12 @@ WINDOW_2025 = ("2023-03", "2025-08")  # 30 months
 FIT_WINDOW_2024 = ("2020-03", "2022-02")  # 24 months, historical regression fit
 FIT_WINDOW_2025 = ("2020-03", "2023-02")  # 36 months, historical regression fit
 PUBLIC_LAG_DAYS = 60  # minimum calendar days between period end and decision date, paper footnote 4
+PM_WINDOWS = (  # (name, return window, decision date) of the four PM fits, paper s. 4.1.1 and s. 5
+    ("eval_2024", WINDOW_2024, DECISION_DATE_2024),
+    ("eval_2025", WINDOW_2025, DECISION_DATE_2025),
+    ("fit_2024", FIT_WINDOW_2024, DECISION_DATE_2024),
+    ("fit_2025", FIT_WINDOW_2025, DECISION_DATE_2025),
+)
 
 # --- Benchmark ETFs (paper Table 1) -------------------------------------------------
 ETF_TICKERS = (
@@ -94,6 +100,7 @@ SIZE_ETF_MID = "IWR"  # Russell Midcap; not named in the paper
 SIZE_ETF_SMALL = "IWM"  # Russell 2000; not named in the paper
 MIN_COVERAGE = 0.80  # minimum share of long common-stock value with usable labels, paper s. 3.5
 EVAL_QUARTERS = ("2025Q1", "2025Q2", "2026Q1")  # later holdings quarters, paper Table 2
+EVALUATIONS = (("2025Q1", "eval_2024"), ("2025Q2", "eval_2024"), ("2026Q1", "eval_2025"))  # (quarter, PM window)
 FIT_HOLDINGS_DATES = ("2022-03-31", "2023-03-31")  # regression outcome dates, paper Table 12
 FIT_FILING_WINDOWS = {  # first and last filing date of the fitting reports, paper s. 5
     "2022-03-31": ("2022-05-23", "2022-05-31"),

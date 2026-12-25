@@ -370,7 +370,10 @@ def latent_dirichlet(tau: np.ndarray, rho: np.ndarray) -> np.ndarray:
     return u / u.sum(axis=2, keepdims=True)
 
 
-def marginal_loglik(z: np.ndarray, draws: dict, n_samples: int = config.WAIC_SAMPLES, seed: int = config.SEED) -> np.ndarray:
+def marginal_loglik(
+    z: np.ndarray, draws: dict, n_samples: int = config.WAIC_SAMPLES, seed: int = config.SEED,
+    n_threads: int = config.N_THREADS,
+) -> np.ndarray:
     """log f_i^m(s): each fund's likelihood averaged over its membership prior, draws x funds.
 
     The integral over tau ~ ScaledDirichlet(a, rho) is estimated by importance
@@ -394,7 +397,7 @@ def marginal_loglik(z: np.ndarray, draws: dict, n_samples: int = config.WAIC_SAM
             kernels, concentration, n_samples, n_prior, seed + s,
         )
 
-    with ThreadPoolExecutor(config.N_THREADS) as pool:
+    with ThreadPoolExecutor(n_threads) as pool:
         return np.stack(list(pool.map(one, range(len(u)))))
 
 
