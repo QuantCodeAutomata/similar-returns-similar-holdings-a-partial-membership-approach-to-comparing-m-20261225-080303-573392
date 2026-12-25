@@ -1,0 +1,37 @@
+sample,measure,quarter,method,metric,value,paper,verdict,funds,pairs
+held_out,group,2025Q1,earlier_holdings,least_similar_overlap,1.83831,2.28,partially reproduced,151,3480
+held_out,group,2025Q1,pm,least_similar_overlap,10.2385,13.68,partially reproduced,151,3480
+held_out,group,2025Q1,sharpe,least_similar_overlap,17.7172,,,151,3480
+held_out,group,2025Q1,signed_sharpe,least_similar_overlap,21.8321,,,151,3480
+held_out,group,2025Q1,correlation,least_similar_overlap,22.1922,,,151,3480
+held_out,group,2025Q1,random,least_similar_overlap,26.4524,,,151,3480
+held_out,group,2025Q2,earlier_holdings,least_similar_overlap,2.46292,2.86,partially reproduced,147,2965
+held_out,group,2025Q2,pm,least_similar_overlap,10.3309,14.07,partially reproduced,147,2965
+held_out,group,2025Q2,sharpe,least_similar_overlap,18.3547,,,147,2965
+held_out,group,2025Q2,signed_sharpe,least_similar_overlap,20.732,,,147,2965
+held_out,group,2025Q2,correlation,least_similar_overlap,21.5184,,,147,2965
+held_out,group,2025Q2,random,least_similar_overlap,26.568,,,147,2965
+held_out,group,2026Q1,earlier_holdings,least_similar_overlap,2.30524,2.69,partially reproduced,141,2918
+held_out,group,2026Q1,pm,least_similar_overlap,10.2893,9.88,reproduced,141,2918
+held_out,group,2026Q1,sharpe,least_similar_overlap,14.9599,,,141,2918
+held_out,group,2026Q1,signed_sharpe,least_similar_overlap,20.428,,,141,2918
+held_out,group,2026Q1,correlation,least_similar_overlap,25.4888,,,141,2918
+held_out,group,2026Q1,random,least_similar_overlap,25.9909,,,141,2918
+held_out,stock,2025Q1,earlier_holdings,least_similar_overlap,0.12973,0.17,partially reproduced,164,4128
+held_out,stock,2025Q1,pm,least_similar_overlap,2.22728,2.95,partially reproduced,164,4128
+held_out,stock,2025Q1,sharpe,least_similar_overlap,3.81553,,,164,4128
+held_out,stock,2025Q1,signed_sharpe,least_similar_overlap,3.37569,,,164,4128
+held_out,stock,2025Q1,correlation,least_similar_overlap,4.40461,,,164,4128
+held_out,stock,2025Q1,random,least_similar_overlap,7.24115,,,164,4128
+held_out,stock,2025Q2,earlier_holdings,least_similar_overlap,0.166038,0.21,partially reproduced,161,3623
+held_out,stock,2025Q2,pm,least_similar_overlap,2.28934,3.25,partially reproduced,161,3623
+held_out,stock,2025Q2,sharpe,least_similar_overlap,4.319,,,161,3623
+held_out,stock,2025Q2,signed_sharpe,least_similar_overlap,3.18134,,,161,3623
+held_out,stock,2025Q2,correlation,least_similar_overlap,4.67912,,,161,3623
+held_out,stock,2025Q2,random,least_similar_overlap,7.68075,,,161,3623
+held_out,stock,2026Q1,earlier_holdings,least_similar_overlap,0.141545,0.17,partially reproduced,147,3163
+held_out,stock,2026Q1,pm,least_similar_overlap,1.59523,1.61,reproduced,147,3163
+held_out,stock,2026Q1,sharpe,least_similar_overlap,3.57963,,,147,3163
+held_out,stock,2026Q1,signed_sharpe,least_similar_overlap,3.85672,,,147,3163
+held_out,stock,2026Q1,correlation,least_similar_overlap,6.44606,,,147,3163
+held_out,stock,2026Q1,random,least_similar_overlap,7.83857,,,147,3163

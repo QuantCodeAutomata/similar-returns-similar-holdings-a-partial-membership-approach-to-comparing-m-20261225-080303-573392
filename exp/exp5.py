@@ -27,6 +27,7 @@ def main() -> None:
         "exp5_ranking": ranking_results,
         "exp5_tie_robustness": tables.tie_robustness_table("development"),
         "exp5_claims": claims(ranking_results),
+        "exp5_pm_k_sensitivity": tables.pm_k_sensitivity("development"),
     })
     plots.accuracy_bars(ranking_results, "development", "exp5_accuracy.png")
 

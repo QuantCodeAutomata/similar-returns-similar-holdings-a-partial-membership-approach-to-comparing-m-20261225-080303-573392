@@ -1,0 +1,6 @@
+claim,cells_holding,cells,paper_cells
+development 2025: return correlation least concentrated,12,12,12
+held-out: return correlation least concentrated,10,18,10
+held-out: signed Sharpe least concentrated,8,18,8
+PM portfolios more concentrated than return-correlation portfolios,33,36,
+earlier-holdings selection more concentrated than the best return method,18,18,18

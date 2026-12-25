@@ -1,0 +1,73 @@
+sample,measure,quarter,method,metric,value,paper,verdict,K,K_source
+held_out,group,2025Q1,pm,accuracy,70.5962,69,reproduced,7,selected
+held_out,group,2025Q1,pm,spearman,0.550536,0.506,reproduced,7,selected
+held_out,group,2025Q1,pm,top3,52.0539,52.24,reproduced,7,selected
+held_out,group,2025Q1,pm,top5,49.2074,49.83,reproduced,7,selected
+held_out,group,2025Q1,pm,top10,43.7836,43.92,reproduced,7,selected
+held_out,group,2025Q1,pm,least_similar_overlap,10.2624,13.67,partially reproduced,7,selected
+held_out,group,2025Q1,pm,accuracy,70.7608,69,reproduced,11,paper
+held_out,group,2025Q1,pm,spearman,0.547428,0.506,reproduced,11,paper
+held_out,group,2025Q1,pm,top3,51.1881,52.24,reproduced,11,paper
+held_out,group,2025Q1,pm,top5,48.5294,49.83,reproduced,11,paper
+held_out,group,2025Q1,pm,top10,43.9962,43.92,reproduced,11,paper
+held_out,group,2025Q1,pm,least_similar_overlap,12.928,13.67,reproduced,11,paper
+held_out,group,2025Q2,pm,accuracy,69.5647,68.43,reproduced,7,selected
+held_out,group,2025Q2,pm,spearman,0.522415,0.489,reproduced,7,selected
+held_out,group,2025Q2,pm,top3,49.4858,49.96,reproduced,7,selected
+held_out,group,2025Q2,pm,top5,46.1922,47.19,reproduced,7,selected
+held_out,group,2025Q2,pm,top10,41.1868,41.28,reproduced,7,selected
+held_out,group,2025Q2,pm,least_similar_overlap,10.0603,13.88,partially reproduced,7,selected
+held_out,group,2025Q2,pm,accuracy,70.0082,68.43,reproduced,11,paper
+held_out,group,2025Q2,pm,spearman,0.525307,0.489,reproduced,11,paper
+held_out,group,2025Q2,pm,top3,48.6703,49.96,reproduced,11,paper
+held_out,group,2025Q2,pm,top5,45.7479,47.19,reproduced,11,paper
+held_out,group,2025Q2,pm,top10,41.2667,41.28,reproduced,11,paper
+held_out,group,2025Q2,pm,least_similar_overlap,12.874,13.88,reproduced,11,paper
+held_out,group,2026Q1,pm,accuracy,70.7692,71.42,reproduced,13,selected
+held_out,group,2026Q1,pm,spearman,0.543371,0.562,reproduced,13,selected
+held_out,group,2026Q1,pm,top3,49.1513,48.4,reproduced,13,selected
+held_out,group,2026Q1,pm,top5,46.2301,45.96,reproduced,13,selected
+held_out,group,2026Q1,pm,top10,40.4865,40.39,reproduced,13,selected
+held_out,group,2026Q1,pm,least_similar_overlap,10.1759,9.76,reproduced,13,selected
+held_out,group,2026Q1,pm,accuracy,71.2753,71.42,reproduced,8,paper
+held_out,group,2026Q1,pm,spearman,0.558087,0.562,reproduced,8,paper
+held_out,group,2026Q1,pm,top3,48.6267,48.4,reproduced,8,paper
+held_out,group,2026Q1,pm,top5,45.7899,45.96,reproduced,8,paper
+held_out,group,2026Q1,pm,top10,40.1673,40.39,reproduced,8,paper
+held_out,group,2026Q1,pm,least_similar_overlap,8.24529,9.76,partially reproduced,8,paper
+held_out,stock,2025Q1,pm,accuracy,67.2654,67.22,reproduced,7,selected
+held_out,stock,2025Q1,pm,spearman,0.453998,0.453,reproduced,7,selected
+held_out,stock,2025Q1,pm,top3,20.2829,20.6,reproduced,7,selected
+held_out,stock,2025Q1,pm,top5,18.3528,19.15,reproduced,7,selected
+held_out,stock,2025Q1,pm,top10,15.3728,16.09,reproduced,7,selected
+held_out,stock,2025Q1,pm,least_similar_overlap,2.22728,2.95,partially reproduced,7,selected
+held_out,stock,2025Q1,pm,accuracy,67.0316,67.22,reproduced,11,paper
+held_out,stock,2025Q1,pm,spearman,0.445503,0.453,reproduced,11,paper
+held_out,stock,2025Q1,pm,top3,19.3714,20.6,reproduced,11,paper
+held_out,stock,2025Q1,pm,top5,17.8058,19.15,reproduced,11,paper
+held_out,stock,2025Q1,pm,top10,15.5088,16.09,reproduced,11,paper
+held_out,stock,2025Q1,pm,least_similar_overlap,2.64626,2.95,partially reproduced,11,paper
+held_out,stock,2025Q2,pm,accuracy,66.9718,66.66,reproduced,7,selected
+held_out,stock,2025Q2,pm,spearman,0.444436,0.435,reproduced,7,selected
+held_out,stock,2025Q2,pm,top3,19.9304,20.3,reproduced,7,selected
+held_out,stock,2025Q2,pm,top5,17.8437,18.8,reproduced,7,selected
+held_out,stock,2025Q2,pm,top10,15.0671,15.58,reproduced,7,selected
+held_out,stock,2025Q2,pm,least_similar_overlap,2.28934,3.25,partially reproduced,7,selected
+held_out,stock,2025Q2,pm,accuracy,66.755,66.66,reproduced,11,paper
+held_out,stock,2025Q2,pm,spearman,0.436873,0.435,reproduced,11,paper
+held_out,stock,2025Q2,pm,top3,19.0475,20.3,reproduced,11,paper
+held_out,stock,2025Q2,pm,top5,17.471,18.8,reproduced,11,paper
+held_out,stock,2025Q2,pm,top10,15.0752,15.58,reproduced,11,paper
+held_out,stock,2025Q2,pm,least_similar_overlap,2.71342,3.25,partially reproduced,11,paper
+held_out,stock,2026Q1,pm,accuracy,69.1944,69.96,reproduced,13,selected
+held_out,stock,2026Q1,pm,spearman,0.484937,0.504,reproduced,13,selected
+held_out,stock,2026Q1,pm,top3,20.5792,21.31,reproduced,13,selected
+held_out,stock,2026Q1,pm,top5,18.8906,19.53,reproduced,13,selected
+held_out,stock,2026Q1,pm,top10,15.801,16.32,reproduced,13,selected
+held_out,stock,2026Q1,pm,least_similar_overlap,1.59523,1.61,reproduced,13,selected
+held_out,stock,2026Q1,pm,accuracy,69.4421,69.96,reproduced,8,paper
+held_out,stock,2026Q1,pm,spearman,0.490731,0.504,reproduced,8,paper
+held_out,stock,2026Q1,pm,top3,20.896,21.31,reproduced,8,paper
+held_out,stock,2026Q1,pm,top5,19.2529,19.53,reproduced,8,paper
+held_out,stock,2026Q1,pm,top10,15.7881,16.32,reproduced,8,paper
+held_out,stock,2026Q1,pm,least_similar_overlap,1.25431,1.61,partially reproduced,8,paper

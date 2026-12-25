@@ -6,7 +6,7 @@ Every table has one row per sample, holdings measure, quarter, method and metric
 import numpy as np
 import pandas as pd
 
-from src import config, peers, ranking, reported
+from src import config, fits, peers, ranking, reported
 
 RANKING_METRICS = ("accuracy", "spearman", *(f"top{x}" for x in config.TOP_X))
 RETURN_METHODS = ("pm", "sharpe", "signed_sharpe", "correlation", "random")
@@ -76,6 +76,23 @@ def tie_robustness_table(sample: str) -> pd.DataFrame:
                 sample, measure, quarter, method, "accuracy_without_ties",
                 ranking.pairwise_accuracy(scores[method], overlap, drop_ties_in=ties), None,
             ))
+    return pd.DataFrame(rows)
+
+
+def pm_k_sensitivity(sample: str) -> pd.DataFrame:
+    """PM ranking and selection results at the selected K and at the paper's K (s. 4.1.1)."""
+    rows = []
+    for measure, quarter, period in cells():
+        overlap = later_array(period, quarter, measure, sample)
+        position = reported.column(measure, quarter)
+        for source, k in (("selected", fits.selected_k(period)), ("paper", reported.SELECTED_K[period])):
+            scores = peers.pm_scores(period, sample, k).to_numpy()
+            values = ranking.evaluate_ranking(scores, overlap)
+            values["least_similar_overlap"] = selected_overlap(scores, overlap)
+            for metric in (*RANKING_METRICS, "least_similar_overlap"):
+                paper = (reported.LEAST_SIMILAR[sample]["pm"] if metric == "least_similar_overlap"
+                         else reported.RANKING[sample]["pm"][metric])[position]
+                rows.append(row(sample, measure, quarter, "pm", metric, values[metric], paper, K=k, K_source=source))
     return pd.DataFrame(rows)
 
 

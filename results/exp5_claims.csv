@@ -1,0 +1,31 @@
+claim,measure,quarter,holds,leader
+PM has the highest accuracy,group,2025Q1,True,pm
+PM has the highest accuracy,group,2025Q2,True,pm
+PM has the highest accuracy,group,2026Q1,True,pm
+PM has the highest accuracy,stock,2025Q1,True,pm
+PM has the highest accuracy,stock,2025Q2,True,pm
+PM has the highest accuracy,stock,2026Q1,True,pm
+PM has the highest spearman,group,2025Q1,True,pm
+PM has the highest spearman,group,2025Q2,True,pm
+PM has the highest spearman,group,2026Q1,True,pm
+PM has the highest spearman,stock,2025Q1,True,pm
+PM has the highest spearman,stock,2025Q2,True,pm
+PM has the highest spearman,stock,2026Q1,True,pm
+return correlation leads the top-3 shortlists,group,2025Q1,True,correlation
+return correlation leads the top-3 shortlists,group,2025Q2,True,correlation
+return correlation leads the top-3 shortlists,group,2026Q1,True,correlation
+return correlation leads the top-3 shortlists,stock,2025Q1,True,correlation
+return correlation leads the top-3 shortlists,stock,2025Q2,True,correlation
+return correlation leads the top-3 shortlists,stock,2026Q1,True,correlation
+PM leads the top-5 shortlists,group,2025Q1,False,correlation
+PM leads the top-5 shortlists,group,2025Q2,False,correlation
+PM leads the top-5 shortlists,group,2026Q1,True,pm
+PM leads the top-5 shortlists,stock,2025Q1,False,correlation
+PM leads the top-5 shortlists,stock,2025Q2,False,correlation
+PM leads the top-5 shortlists,stock,2026Q1,True,pm
+PM leads the top-10 shortlists,group,2025Q1,True,pm
+PM leads the top-10 shortlists,group,2025Q2,True,pm
+PM leads the top-10 shortlists,group,2026Q1,True,pm
+PM leads the top-10 shortlists,stock,2025Q1,True,pm
+PM leads the top-10 shortlists,stock,2025Q2,False,sharpe
+PM leads the top-10 shortlists,stock,2026Q1,False,sharpe

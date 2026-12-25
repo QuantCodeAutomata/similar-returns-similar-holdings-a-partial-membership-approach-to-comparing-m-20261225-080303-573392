@@ -1,0 +1,8 @@
+fund,quantity,value,paper,verdict
+SAGAX/BPTRX,pm_similarity,0.517461,0.489,reproduced
+GREIX/STSEX,pm_similarity,0.196222,0.169,partially reproduced
+GREIX/STSEX,sharpe_similarity,0.0891077,0.097,reproduced
+SAGAX,largest_membership_pct,72.1291,70,reproduced
+BPTRX,largest_membership_pct,35.792,31.7,partially reproduced
+GREIX,largest_membership_pct,69.4433,64,reproduced
+STSEX,largest_membership_pct,28.0859,54,partially reproduced

@@ -1,0 +1,4 @@
+quantity,value,pair,paper,verdict
+share_improved_pct,63.5636,,61.9,reproduced
+largest_reduction,13.1591,CMUAX/SEHAX,14.2,reproduced
+largest_increase,11.749,GSPIX/SLPAX,22.9,partially reproduced

@@ -1,0 +1,49 @@
+claim,measure,quarter,holds,leader
+PM has the highest accuracy,group,2025Q1,True,pm
+PM has the highest accuracy,group,2025Q2,True,pm
+PM has the highest accuracy,group,2026Q1,True,pm
+PM has the highest accuracy,stock,2025Q1,True,pm
+PM has the highest accuracy,stock,2025Q2,True,pm
+PM has the highest accuracy,stock,2026Q1,True,pm
+PM has the highest spearman,group,2025Q1,True,pm
+PM has the highest spearman,group,2025Q2,True,pm
+PM has the highest spearman,group,2026Q1,True,pm
+PM has the highest spearman,stock,2025Q1,True,pm
+PM has the highest spearman,stock,2025Q2,True,pm
+PM has the highest spearman,stock,2026Q1,True,pm
+PM has the highest top5,group,2025Q1,False,correlation
+PM has the highest top5,group,2025Q2,False,correlation
+PM has the highest top5,group,2026Q1,True,pm
+PM has the highest top5,stock,2025Q1,False,correlation
+PM has the highest top5,stock,2025Q2,True,pm
+PM has the highest top5,stock,2026Q1,True,pm
+PM has the highest top10,group,2025Q1,True,pm
+PM has the highest top10,group,2025Q2,True,pm
+PM has the highest top10,group,2026Q1,True,pm
+PM has the highest top10,stock,2025Q1,True,pm
+PM has the highest top10,stock,2025Q2,True,pm
+PM has the highest top10,stock,2026Q1,True,pm
+return correlation leads the top-3 shortlists,group,2025Q1,True,correlation
+return correlation leads the top-3 shortlists,group,2025Q2,True,correlation
+return correlation leads the top-3 shortlists,group,2026Q1,False,pm
+return correlation leads the top-3 shortlists,stock,2025Q1,True,correlation
+return correlation leads the top-3 shortlists,stock,2025Q2,True,correlation
+return correlation leads the top-3 shortlists,stock,2026Q1,False,pm
+earlier holdings have the highest accuracy,group,2025Q1,True,earlier_holdings
+earlier holdings have the highest accuracy,group,2025Q2,True,earlier_holdings
+earlier holdings have the highest accuracy,group,2026Q1,True,earlier_holdings
+earlier holdings have the highest accuracy,stock,2025Q1,True,earlier_holdings
+earlier holdings have the highest accuracy,stock,2025Q2,True,earlier_holdings
+earlier holdings have the highest accuracy,stock,2026Q1,True,earlier_holdings
+earlier holdings have the highest spearman,group,2025Q1,True,earlier_holdings
+earlier holdings have the highest spearman,group,2025Q2,True,earlier_holdings
+earlier holdings have the highest spearman,group,2026Q1,True,earlier_holdings
+earlier holdings have the highest spearman,stock,2025Q1,True,earlier_holdings
+earlier holdings have the highest spearman,stock,2025Q2,True,earlier_holdings
+earlier holdings have the highest spearman,stock,2026Q1,True,earlier_holdings
+earlier holdings have the highest top3,group,2025Q1,True,earlier_holdings
+earlier holdings have the highest top3,group,2025Q2,True,earlier_holdings
+earlier holdings have the highest top3,group,2026Q1,True,earlier_holdings
+earlier holdings have the highest top3,stock,2025Q1,True,earlier_holdings
+earlier holdings have the highest top3,stock,2025Q2,True,earlier_holdings
+earlier holdings have the highest top3,stock,2026Q1,True,earlier_holdings

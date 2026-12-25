@@ -1,0 +1,13 @@
+method,measure,quarter,refits,min_delta_rmse,max_delta_rmse,refits_lowering_rmse,refits_lowering_mae
+ols,group,2025Q1,14,0.00615501,1.88264,0,0
+ols,group,2025Q2,14,0.00578849,1.89018,0,0
+ols,group,2026Q1,14,-2.11943,3.46643,13,13
+ols,stock,2025Q1,14,0.111335,0.737246,0,0
+ols,stock,2025Q2,14,0.10549,0.762592,0,0
+ols,stock,2026Q1,14,-1.24923,0.638597,13,13
+spline_ridge,group,2025Q1,14,-1.60297,0.765634,1,4
+spline_ridge,group,2025Q2,14,-1.65896,0.811783,1,4
+spline_ridge,group,2026Q1,14,-1.09539,1.95111,9,12
+spline_ridge,stock,2025Q1,14,-0.0106519,1.01849,1,0
+spline_ridge,stock,2025Q2,14,-0.0175454,1.0668,1,0
+spline_ridge,stock,2026Q1,14,-0.356561,0.85918,2,2

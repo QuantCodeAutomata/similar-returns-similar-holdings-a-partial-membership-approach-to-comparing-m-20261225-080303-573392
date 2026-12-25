@@ -1,0 +1,9 @@
+case,focal,method,selected_peers,peer,later_overlap_pct,paper,verdict
+A,VDIGX,sharpe,1,FBCGX,47.2851,48.1,reproduced
+A,VDIGX,pm,1,GCSIX,0,1.2,not reproduced
+B,SPWIX,sharpe,11,tied set,24.6624,22.8,reproduced
+B,SPWIX,pm,1,PSGIX,68.1611,68.4,reproduced
+C,BRSDX,signed_sharpe,1,SECAX,67.0041,68.7,reproduced
+C,BRSDX,pm,1,FSELX,3.33724,3.3,reproduced
+D,SPWIX,signed_sharpe,1,PARNX,14.9817,14.4,reproduced
+D,SPWIX,pm,1,PSGIX,68.1611,68.4,reproduced

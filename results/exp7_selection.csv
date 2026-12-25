@@ -1,0 +1,61 @@
+sample,measure,quarter,method,metric,value,paper,verdict,funds,pairs
+development,group,2025Q1,pm,least_similar_overlap,9.27148,9.61,reproduced,137,3249
+development,group,2025Q1,sharpe,least_similar_overlap,14.8829,14.97,reproduced,137,3249
+development,group,2025Q1,signed_sharpe,least_similar_overlap,26.4666,26.19,reproduced,137,3249
+development,group,2025Q1,correlation,least_similar_overlap,21.053,20.89,reproduced,137,3249
+development,group,2025Q1,random,least_similar_overlap,26.0274,25.91,reproduced,137,3249
+development,group,2025Q2,pm,least_similar_overlap,9.31165,9.71,reproduced,137,3214
+development,group,2025Q2,sharpe,least_similar_overlap,14.5653,14.85,reproduced,137,3214
+development,group,2025Q2,signed_sharpe,least_similar_overlap,26.5413,27.02,reproduced,137,3214
+development,group,2025Q2,correlation,least_similar_overlap,20.961,21.7,reproduced,137,3214
+development,group,2025Q2,random,least_similar_overlap,25.7693,25.82,reproduced,137,3214
+development,group,2026Q1,pm,least_similar_overlap,13.7891,10.2,partially reproduced,135,3146
+development,group,2026Q1,sharpe,least_similar_overlap,13.3223,13.22,reproduced,135,3146
+development,group,2026Q1,signed_sharpe,least_similar_overlap,26.5051,26.67,reproduced,135,3146
+development,group,2026Q1,correlation,least_similar_overlap,21.7164,21.77,reproduced,135,3146
+development,group,2026Q1,random,least_similar_overlap,25.9839,25.92,reproduced,135,3146
+development,stock,2025Q1,pm,least_similar_overlap,1.91966,1.79,reproduced,144,3394
+development,stock,2025Q1,sharpe,least_similar_overlap,2.68814,2.9,reproduced,144,3394
+development,stock,2025Q1,signed_sharpe,least_similar_overlap,10.2194,10.16,reproduced,144,3394
+development,stock,2025Q1,correlation,least_similar_overlap,5.26782,5.28,reproduced,144,3394
+development,stock,2025Q1,random,least_similar_overlap,7.49177,7.52,reproduced,144,3394
+development,stock,2025Q2,pm,least_similar_overlap,1.94869,1.86,reproduced,142,3293
+development,stock,2025Q2,sharpe,least_similar_overlap,2.8026,3.05,reproduced,142,3293
+development,stock,2025Q2,signed_sharpe,least_similar_overlap,10.2218,10.15,reproduced,142,3293
+development,stock,2025Q2,correlation,least_similar_overlap,5.15437,5.17,reproduced,142,3293
+development,stock,2025Q2,random,least_similar_overlap,7.5138,7.55,reproduced,142,3293
+development,stock,2026Q1,pm,least_similar_overlap,3.21998,1.61,not reproduced,140,3221
+development,stock,2026Q1,sharpe,least_similar_overlap,2.17322,2.09,reproduced,140,3221
+development,stock,2026Q1,signed_sharpe,least_similar_overlap,10.2374,10.09,reproduced,140,3221
+development,stock,2026Q1,correlation,least_similar_overlap,7.32593,7.34,reproduced,140,3221
+development,stock,2026Q1,random,least_similar_overlap,8.03957,8.06,reproduced,140,3221
+held_out,group,2025Q1,pm,least_similar_overlap,10.2624,13.67,partially reproduced,152,3518
+held_out,group,2025Q1,sharpe,least_similar_overlap,17.8123,18.4,reproduced,152,3518
+held_out,group,2025Q1,signed_sharpe,least_similar_overlap,21.8046,21.99,reproduced,152,3518
+held_out,group,2025Q1,correlation,least_similar_overlap,22.1374,21.85,reproduced,152,3518
+held_out,group,2025Q1,random,least_similar_overlap,26.4641,26.37,reproduced,152,3518
+held_out,group,2025Q2,pm,least_similar_overlap,10.0603,13.88,partially reproduced,148,3000
+held_out,group,2025Q2,sharpe,least_similar_overlap,16.7663,17.03,reproduced,148,3000
+held_out,group,2025Q2,signed_sharpe,least_similar_overlap,20.6126,20.9,reproduced,148,3000
+held_out,group,2025Q2,correlation,least_similar_overlap,21.2153,21.12,reproduced,148,3000
+held_out,group,2025Q2,random,least_similar_overlap,26.2941,26.1,reproduced,148,3000
+held_out,group,2026Q1,pm,least_similar_overlap,10.1759,9.76,reproduced,143,2997
+held_out,group,2026Q1,sharpe,least_similar_overlap,14.9627,14.13,reproduced,143,2997
+held_out,group,2026Q1,signed_sharpe,least_similar_overlap,20.5718,19.26,reproduced,143,2997
+held_out,group,2026Q1,correlation,least_similar_overlap,25.3008,25.36,reproduced,143,2997
+held_out,group,2026Q1,random,least_similar_overlap,25.8139,25.65,reproduced,143,2997
+held_out,stock,2025Q1,pm,least_similar_overlap,2.22728,2.95,partially reproduced,164,4128
+held_out,stock,2025Q1,sharpe,least_similar_overlap,3.81553,4,reproduced,164,4128
+held_out,stock,2025Q1,signed_sharpe,least_similar_overlap,3.37569,4.2,partially reproduced,164,4128
+held_out,stock,2025Q1,correlation,least_similar_overlap,4.40461,4.41,reproduced,164,4128
+held_out,stock,2025Q1,random,least_similar_overlap,7.24115,7.25,reproduced,164,4128
+held_out,stock,2025Q2,pm,least_similar_overlap,2.28934,3.25,partially reproduced,161,3623
+held_out,stock,2025Q2,sharpe,least_similar_overlap,4.319,4.41,reproduced,161,3623
+held_out,stock,2025Q2,signed_sharpe,least_similar_overlap,3.18134,4.09,partially reproduced,161,3623
+held_out,stock,2025Q2,correlation,least_similar_overlap,4.67912,4.68,reproduced,161,3623
+held_out,stock,2025Q2,random,least_similar_overlap,7.68075,7.69,reproduced,161,3623
+held_out,stock,2026Q1,pm,least_similar_overlap,1.59523,1.61,reproduced,147,3163
+held_out,stock,2026Q1,sharpe,least_similar_overlap,3.57963,3.26,reproduced,147,3163
+held_out,stock,2026Q1,signed_sharpe,least_similar_overlap,3.85672,3.28,partially reproduced,147,3163
+held_out,stock,2026Q1,correlation,least_similar_overlap,6.44606,6.45,reproduced,147,3163
+held_out,stock,2026Q1,random,least_similar_overlap,7.83857,7.85,reproduced,147,3163

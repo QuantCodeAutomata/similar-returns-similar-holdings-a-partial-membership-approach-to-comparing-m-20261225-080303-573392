@@ -1,0 +1,13 @@
+sample,measure,quarter,method,metric,value,paper,verdict
+held_out,group,2025Q1,pm,accuracy_without_ties,70.9414,,
+held_out,group,2025Q1,sharpe,accuracy_without_ties,65.1926,,
+held_out,group,2025Q2,pm,accuracy_without_ties,69.8632,,
+held_out,group,2025Q2,sharpe,accuracy_without_ties,64.4703,,
+held_out,group,2026Q1,pm,accuracy_without_ties,71.0831,,
+held_out,group,2026Q1,sharpe,accuracy_without_ties,66.1605,,
+held_out,stock,2025Q1,pm,accuracy_without_ties,67.6256,,
+held_out,stock,2025Q1,sharpe,accuracy_without_ties,63.4173,,
+held_out,stock,2025Q2,pm,accuracy_without_ties,67.2449,,
+held_out,stock,2025Q2,sharpe,accuracy_without_ties,63.1268,,
+held_out,stock,2026Q1,pm,accuracy_without_ties,69.3675,,
+held_out,stock,2026Q1,sharpe,accuracy_without_ties,65.6046,,

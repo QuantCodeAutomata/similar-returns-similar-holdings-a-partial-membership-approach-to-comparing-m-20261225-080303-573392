@@ -1,0 +1,9 @@
+percentile_gap_above,placed_higher_by,ordered_pairs,mean_later_overlap_pct
+0,PM higher,2712,26.2208
+0,Sharpe higher,2919,22.6178
+25,PM higher,833,25.0525
+25,Sharpe higher,763,18.9475
+50,PM higher,156,27.5824
+50,Sharpe higher,144,17.4334
+75,PM higher,11,38.0577
+75,Sharpe higher,13,11.0871

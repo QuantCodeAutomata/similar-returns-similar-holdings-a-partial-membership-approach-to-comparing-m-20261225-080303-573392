@@ -1,0 +1,5 @@
+method,metric,value,paper,verdict
+pm,selected_peer_alone,0.268974,0.1972,partially reproduced
+signed_sharpe,selected_peer_alone,0.0821501,0.0793,reproduced
+pm,focal_share_0.50,0.100408,0.0817,partially reproduced
+signed_sharpe,focal_share_0.50,0.0513834,0.0505,reproduced

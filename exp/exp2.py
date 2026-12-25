@@ -20,10 +20,13 @@ def waic_table() -> pd.DataFrame:
         chosen = fits.selected_k(name)
         for k in config.K_GRID:
             fit = fits.load_fit(name, k)
+            chain_loglik = [fit["loglik"][fit["chain"] == c].mean() for c in np.unique(fit["chain"])]
             rows.append({
                 "window": name, "first_month": window[0], "last_month": window[1], "months": panel.shape[1],
                 "funds": panel.shape[0], "K": k, "waic_m": fit["waic"], "lppd": fit["lppd"],
-                "penalty": fit["penalty"], "noise_penalty": fit["noise_penalty"], "selected": k == chosen, "paper_selected": k == reported.SELECTED_K[name],
+                "penalty": fit["penalty"], "noise_penalty": fit["noise_penalty"],
+                "chain_loglik_range": max(chain_loglik) - min(chain_loglik),
+                "selected": k == chosen, "paper_selected": k == reported.SELECTED_K[name],
             })
     return pd.DataFrame(rows)
 

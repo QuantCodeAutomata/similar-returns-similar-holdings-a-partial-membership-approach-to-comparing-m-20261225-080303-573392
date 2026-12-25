@@ -1,0 +1,3 @@
+comparison,focal_funds,pm_lower,equal,pm_higher,mean_pm_pct,mean_other_pct
+pm vs sharpe,143,112,6,25,10.1759,14.9627
+pm vs signed_sharpe,143,105,3,35,10.1759,20.5718

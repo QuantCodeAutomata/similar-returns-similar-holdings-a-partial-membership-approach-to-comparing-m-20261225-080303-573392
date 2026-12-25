@@ -113,6 +113,7 @@ def main() -> None:
         "exp6_tie_robustness": tables.tie_robustness_table("held_out"),
         "exp6_earlier_holdings": earlier,
         "exp6_claims": claims(ranking_results, earlier),
+        "exp6_pm_k_sensitivity": tables.pm_k_sensitivity("held_out"),
         "exp6_disagreement_cases": disagreement_table(frame),
         "exp6_disagreement_summary": disagreement_summary(frame),
     })

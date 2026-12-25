@@ -1,0 +1,19 @@
+case,focal,peer,quantity,value,paper,verdict
+A,SAGAX,BPTRX,sharpe_percentile,10.1852,9.4,reproduced
+A,SAGAX,BPTRX,pm_percentile,97.2222,97.2,reproduced
+A,SAGAX,BPTRX,later_overlap_pct,17.1277,18.2,reproduced
+B,MFEGX,FSELX,sharpe_percentile,3.22581,5,partially reproduced
+B,MFEGX,FSELX,pm_percentile,91.9355,84,reproduced
+B,MFEGX,FSELX,later_overlap_pct,22.2182,22,reproduced
+C,GREIX,STSEX,sharpe_percentile,84.375,84.9,reproduced
+C,GREIX,STSEX,pm_percentile,25.7812,2.4,not reproduced
+C,GREIX,STSEX,later_overlap_pct,0,0,reproduced
+D,CREAX,STSEX,sharpe_percentile,86.1538,87,reproduced
+D,CREAX,STSEX,pm_percentile,19.2308,2,not reproduced
+D,CREAX,STSEX,later_overlap_pct,0,0,reproduced
+largest PM above Sharpe,MFEGX,FSELX,sharpe_percentile,3.22581,,
+largest PM above Sharpe,MFEGX,FSELX,pm_percentile,91.9355,,
+largest PM above Sharpe,MFEGX,FSELX,later_overlap_pct,22.2182,,
+largest Sharpe above PM,BPTRX,SPWIX,sharpe_percentile,99.1525,,
+largest Sharpe above PM,BPTRX,SPWIX,pm_percentile,2.54237,,
+largest Sharpe above PM,BPTRX,SPWIX,later_overlap_pct,8.01327,,

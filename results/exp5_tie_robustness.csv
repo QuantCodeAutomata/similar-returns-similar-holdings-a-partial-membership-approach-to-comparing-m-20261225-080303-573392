@@ -1,0 +1,13 @@
+sample,measure,quarter,method,metric,value,paper,verdict
+development,group,2025Q1,pm,accuracy_without_ties,73.2894,,
+development,group,2025Q1,sharpe,accuracy_without_ties,69.8018,,
+development,group,2025Q2,pm,accuracy_without_ties,73.2989,,
+development,group,2025Q2,sharpe,accuracy_without_ties,69.7915,,
+development,group,2026Q1,pm,accuracy_without_ties,78.1229,,
+development,group,2026Q1,sharpe,accuracy_without_ties,72.1877,,
+development,stock,2025Q1,pm,accuracy_without_ties,71.3001,,
+development,stock,2025Q1,sharpe,accuracy_without_ties,69.2757,,
+development,stock,2025Q2,pm,accuracy_without_ties,71.2077,,
+development,stock,2025Q2,sharpe,accuracy_without_ties,68.9692,,
+development,stock,2026Q1,pm,accuracy_without_ties,75.456,,
+development,stock,2026Q1,sharpe,accuracy_without_ties,72.0001,,

@@ -1,0 +1,7 @@
+method,measure,quarter,pairs,carry_forward_rmse,paper_carry_forward_rmse,carry_forward_mae,best_return_model,best_return_rmse,best_return_mae,verdict
+spline_ridge,group,2025Q1,3480,2.7455,3.26,1.9933,pm_only,16.7922,12.9905,partially reproduced
+spline_ridge,group,2025Q2,2965,3.89971,4.34,2.73442,pm_only,17.538,13.6495,partially reproduced
+spline_ridge,group,2026Q1,2918,3.3044,3.63,2.32675,pm_only,17.0628,13.2754,reproduced
+spline_ridge,stock,2025Q1,4128,1.5286,2.39,0.902451,pm_only,10.3312,6.48863,partially reproduced
+spline_ridge,stock,2025Q2,3623,2.18995,2.8,1.25816,pm_only,11.1139,6.95905,partially reproduced
+spline_ridge,stock,2026Q1,3163,1.91066,2.69,1.09414,pm_only,10.9088,6.96434,partially reproduced

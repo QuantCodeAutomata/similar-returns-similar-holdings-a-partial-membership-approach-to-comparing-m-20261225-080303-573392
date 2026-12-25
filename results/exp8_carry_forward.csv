@@ -1,0 +1,7 @@
+method,measure,quarter,pairs,carry_forward_rmse,paper_carry_forward_rmse,carry_forward_mae,best_return_model,best_return_rmse,best_return_mae,verdict
+ols,group,2025Q1,3480,2.7455,3.26,1.9933,pm_only,17.8381,14.9745,partially reproduced
+ols,group,2025Q2,2965,3.89971,4.34,2.73442,pm_only,18.3675,15.5191,partially reproduced
+ols,group,2026Q1,2918,3.3044,3.63,2.32675,conventional_pm,16.7717,13.6836,reproduced
+ols,stock,2025Q1,4128,1.5286,2.39,0.902451,pm_only,10.7595,7.38913,partially reproduced
+ols,stock,2025Q2,3623,2.18995,2.8,1.25816,pm_only,11.4683,7.84872,partially reproduced
+ols,stock,2026Q1,3163,1.91066,2.69,1.09414,conventional_pm,10.9065,7.8079,partially reproduced
