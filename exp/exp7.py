@@ -20,17 +20,15 @@ FIGURE_CASES = {"A": "Vanguard Dividend Growth Fund", "B": "SIMT Small Cap Growt
 
 
 def claims(table: pd.DataFrame, earlier: pd.DataFrame) -> pd.DataFrame:
-    """PM and the earlier reports select the lowest later overlap (s. 4.2.3 and s. 4.2.4)."""
-    rows = []
-    for sample, group in table.groupby("sample", sort=False):
-        rows += tables.claim_rows(
-            group, "least_similar_overlap", "pm", f"{sample}: PM selects the lowest later overlap", lowest=True
-        )
-    rows += tables.claim_rows(
-        earlier, "least_similar_overlap", "earlier_holdings",
-        "held_out: earlier holdings select the lowest later overlap", lowest=True,
+    """Whether the paper's method with the lowest later overlap is also the lowest here (s. 4.2)."""
+    # The paper reports selection with earlier holdings below every return-based method.
+    earlier = earlier.assign(paper=(earlier["method"] != "earlier_holdings").astype(float))
+    groups = [(sample, table[table["sample"] == sample]) for sample in peers.SAMPLES]
+    groups.append(("held_out, earlier reports", earlier))
+    return pd.concat(
+        [tables.paper_rankings(rows, lowest=True).assign(sample=sample) for sample, rows in groups],
+        ignore_index=True,
     )
-    return pd.DataFrame(rows)
 
 
 def selections() -> tuple[dict[str, pd.Series], dict[str, dict], pd.Index]:

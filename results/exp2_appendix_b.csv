@@ -1,20 +1,20 @@
-window,K,rank,a_hat,paper_a_hat,rho_hat,paper_rho_hat
-eval_2024,11,1,0.024,0.210,0.582,0.770
-eval_2024,11,2,0.029,0.230,1.000,0.920
-eval_2024,11,3,0.048,0.240,1.100,0.930
-eval_2024,11,4,0.055,0.260,1.443,0.950
-eval_2024,11,5,0.183,0.300,3.916,1.000
-eval_2024,11,6,0.309,0.420,4.202,1.060
-eval_2024,11,7,0.342,0.520,4.620,1.100
-eval_2024,11,8,0.455,0.560,7.200,1.350
-eval_2024,11,9,0.739,0.680,9.025,1.370
-eval_2024,11,10,0.834,0.830,13.930,1.390
-eval_2024,11,11,1.535,0.870,26.418,1.460
-eval_2025,8,1,0.053,0.240,0.247,1.000
-eval_2025,8,2,0.056,0.280,0.476,1.350
-eval_2025,8,3,0.118,0.280,0.541,1.400
-eval_2025,8,4,0.266,0.410,0.650,1.940
-eval_2025,8,5,0.448,0.430,0.757,2.050
-eval_2025,8,6,0.490,0.470,1.000,2.980
-eval_2025,8,7,0.903,0.780,1.074,3.140
-eval_2025,8,8,0.918,0.780,3.487,3.710
+window,K,rank,a_hat,paper_a_hat,rho_hat,paper_rho_hat,a_verdict,rho_verdict
+eval_2024,11,1,0.024,0.210,0.582,0.770,not reproduced,partially reproduced
+eval_2024,11,2,0.029,0.230,1.000,0.920,not reproduced,reproduced
+eval_2024,11,3,0.048,0.240,1.100,0.930,not reproduced,partially reproduced
+eval_2024,11,4,0.055,0.260,1.443,0.950,not reproduced,not reproduced
+eval_2024,11,5,0.183,0.300,3.916,1.000,partially reproduced,not reproduced
+eval_2024,11,6,0.309,0.420,4.202,1.060,partially reproduced,not reproduced
+eval_2024,11,7,0.342,0.520,4.620,1.100,partially reproduced,not reproduced
+eval_2024,11,8,0.455,0.560,7.200,1.350,partially reproduced,not reproduced
+eval_2024,11,9,0.739,0.680,9.025,1.370,reproduced,not reproduced
+eval_2024,11,10,0.834,0.830,13.930,1.390,reproduced,not reproduced
+eval_2024,11,11,1.535,0.870,26.418,1.460,not reproduced,not reproduced
+eval_2025,8,1,0.053,0.240,0.247,1.000,not reproduced,not reproduced
+eval_2025,8,2,0.056,0.280,0.476,1.350,not reproduced,not reproduced
+eval_2025,8,3,0.118,0.280,0.541,1.400,not reproduced,not reproduced
+eval_2025,8,4,0.266,0.410,0.650,1.940,partially reproduced,not reproduced
+eval_2025,8,5,0.448,0.430,0.757,2.050,reproduced,not reproduced
+eval_2025,8,6,0.490,0.470,1.000,2.980,reproduced,not reproduced
+eval_2025,8,7,0.903,0.780,1.074,3.140,partially reproduced,not reproduced
+eval_2025,8,8,0.918,0.780,3.487,3.710,partially reproduced,reproduced

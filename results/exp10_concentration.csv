@@ -45,7 +45,7 @@ development,group,2026Q1,pm,focal_share_0.75,0.0690498,0.0674,reproduced
 development,group,2026Q1,pm,selected_peer_alone,0.18685,,
 development,group,2026Q1,sharpe,focal_share_0.25,0.101988,0.0974,reproduced
 development,group,2026Q1,sharpe,focal_share_0.50,0.0705861,0.068,reproduced
-development,group,2026Q1,sharpe,focal_share_0.75,0.0675118,0.0663,reproduced
+development,group,2026Q1,sharpe,focal_share_0.75,0.0675118,0.0663,not reproduced
 development,group,2026Q1,sharpe,selected_peer_alone,0.161719,,
 development,group,2026Q1,signed_sharpe,focal_share_0.25,0.065441,0.0651,reproduced
 development,group,2026Q1,signed_sharpe,focal_share_0.50,0.0592689,0.059,reproduced

@@ -131,7 +131,7 @@ def forecast_table(method: str, paper_k: bool = False) -> pd.DataFrame:
                     "rmse": result["rmse"], "paper_rmse": paper, "mae": result["mae"],
                     "verdict": reported.verdict(result["rmse"], paper),
                 })
-    return pd.DataFrame(rows)
+    return apply_pm_direction(pd.DataFrame(rows))
 
 
 def pm_changes(table: pd.DataFrame) -> pd.DataFrame:
@@ -139,7 +139,24 @@ def pm_changes(table: pd.DataFrame) -> pd.DataFrame:
     keys = ["method", "group", "measure", "quarter"]
     wide = table.set_index([*keys, "model"])[["rmse", "mae", "paper_rmse"]]
     difference = wide.xs("conventional_pm", level="model") - wide.xs("conventional", level="model")
-    return difference.rename(columns={"rmse": "delta_rmse", "mae": "delta_mae", "paper_rmse": "paper_delta_rmse"}).reset_index()
+    changes = difference.rename(
+        columns={"rmse": "delta_rmse", "mae": "delta_mae", "paper_rmse": "paper_delta_rmse"}
+    ).reset_index()
+    changes["verdict"] = [
+        reported.verdict(ours, paper) for ours, paper in zip(changes["delta_rmse"], changes["paper_delta_rmse"].round(2))
+    ]
+    return changes
+
+
+def apply_pm_direction(table: pd.DataFrame) -> pd.DataFrame:
+    """Mark a conventional-plus-PM row as not reproduced when PM moves the RMSE against the paper's direction."""
+    table = table.copy()
+    keys = ["method", "group", "measure", "quarter"]
+    changes = pm_changes(table)
+    against = changes[changes["delta_rmse"] * changes["paper_delta_rmse"].round(2) < 0]
+    failed = table.set_index(keys).index.isin(against.set_index(keys).index) & (table["model"] == "conventional_pm")
+    table.loc[failed, "verdict"] = "not reproduced"
+    return table
 
 
 def carry_forward_table(forecasts: pd.DataFrame | None = None, method: str = "ols") -> pd.DataFrame:

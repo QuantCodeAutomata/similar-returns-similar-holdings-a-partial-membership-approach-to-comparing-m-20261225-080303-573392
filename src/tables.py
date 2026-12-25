@@ -61,7 +61,7 @@ def ranking_table(sample: str) -> pd.DataFrame:
                     sample, measure, quarter, method, metric, result[metric],
                     reported.RANKING[sample][method][metric][position], funds=funds, pairs=pairs,
                 ))
-    return pd.DataFrame(rows)
+    return apply_rankings(pd.DataFrame(rows))
 
 
 def tie_robustness_table(sample: str) -> pd.DataFrame:
@@ -131,7 +131,7 @@ def selection_table(sample: str) -> pd.DataFrame:
                 sample, measure, quarter, method, "least_similar_overlap", selected_overlap(scores, overlap),
                 reported.LEAST_SIMILAR[sample][method][position], funds=funds, pairs=pairs,
             ))
-    return pd.DataFrame(rows)
+    return apply_rankings(pd.DataFrame(rows), lowest=True)
 
 
 def earlier_selection_table() -> pd.DataFrame:
@@ -175,7 +175,7 @@ def concentration_table(sample: str) -> pd.DataFrame:
                 sample, measure, quarter, method, ranking.least_similar(scores, overlap), weights,
                 lambda omega: reported.CONCENTRATION[sample][omega][method][position],
             ))
-    return pd.DataFrame(rows)
+    return apply_rankings(pd.DataFrame(rows), lowest=True)
 
 
 def earlier_concentration_table() -> pd.DataFrame:
@@ -195,16 +195,34 @@ def earlier_concentration_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def claim_rows(table: pd.DataFrame, metric: str, method: str, claim: str, lowest: bool = False) -> list[dict]:
-    """Per measure and quarter, whether ``method`` is strictly best on ``metric`` among the table's methods."""
+def paper_rankings(table: pd.DataFrame, lowest: bool = False) -> pd.DataFrame:
+    """Per cell printed in the paper, whether the paper's best method is also the best one here.
+
+    ``table`` has the columns measure, quarter, metric, method, value and paper; ``lowest`` marks
+    outcomes where a smaller value is better. Cells without a paper value for every method are skipped.
+    """
+    sign = -1.0 if lowest else 1.0
     rows = []
-    for measure, quarter in reported.COLUMNS:
-        cell = table[(table["measure"] == measure) & (table["quarter"] == quarter) & (table["metric"] == metric)]
-        values = cell.set_index("method")["value"]
-        others = values.drop(method)
-        holds = values[method] < others.min() if lowest else values[method] > others.max()
+    for (measure, quarter, metric), cell in table.groupby(["measure", "quarter", "metric"], sort=False):
+        if cell["paper"].isna().any():
+            continue
+        values, paper = sign * cell.set_index("method")["value"], sign * cell.set_index("method")["paper"]
+        paper_leaders = paper.index[paper == paper.max()]
         rows.append({
-            "claim": claim, "measure": measure, "quarter": quarter, "holds": bool(holds),
-            "leader": values.idxmin() if lowest else values.idxmax(),
+            "measure": measure, "quarter": quarter, "metric": metric, "paper_leader": "/".join(paper_leaders),
+            "leader": values.idxmax(), "holds": bool(values[paper_leaders].max() >= values.max()),
         })
-    return rows
+    return pd.DataFrame(rows)
+
+
+def apply_rankings(table: pd.DataFrame, lowest: bool = False) -> pd.DataFrame:
+    """Mark the paper's leading method as not reproduced in every cell where it does not lead here."""
+    table = table.copy()
+    rankings = paper_rankings(table, lowest)
+    for cell in rankings[~rankings["holds"]].itertuples():
+        failed = (
+            (table["measure"] == cell.measure) & (table["quarter"] == cell.quarter)
+            & (table["metric"] == cell.metric) & table["method"].isin(cell.paper_leader.split("/"))
+        )
+        table.loc[failed, "verdict"] = "not reproduced"
+    return table

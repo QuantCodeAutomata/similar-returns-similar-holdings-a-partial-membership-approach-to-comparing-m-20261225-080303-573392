@@ -79,11 +79,14 @@ def summarise(sensitivity: pd.DataFrame, by: list[str]) -> pd.DataFrame:
 def text_values(table: pd.DataFrame) -> pd.DataFrame:
     """Held-out 2026 Q1 spline-ridge values quoted in Appendix E.2."""
     cell = table[(table["group"] == "held_out") & (table["quarter"] == "2026Q1")].set_index(["measure", "model"])
-    return pd.DataFrame([
-        {"measure": measure, "model": model, "metric": metric, "value": float(cell.at[(measure, model), metric]),
-         "paper": paper, "verdict": reported.verdict(float(cell.at[(measure, model), metric]), paper)}
-        for measure, model, metric, paper in TEXT_VALUES
-    ])
+    rows = []
+    for measure, model, metric, paper in TEXT_VALUES:
+        value = float(cell.at[(measure, model), metric])
+        # The forecast table's RMSE verdict also requires PM to move the error as in the paper.
+        verdict = cell.at[(measure, model), "verdict"] if metric == "rmse" else reported.verdict(value, paper)
+        rows.append({"measure": measure, "model": model, "metric": metric,
+                     "value": value, "paper": paper, "verdict": verdict})
+    return pd.DataFrame(rows)
 
 
 def plot_specifications(changes: pd.DataFrame) -> None:

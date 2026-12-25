@@ -23,14 +23,11 @@ CASE_FIGURES = {"A": "SAGAX and BPTRX", "C": "GREIX and STSEX"}  # pairs detaile
 
 
 def claims(table: pd.DataFrame, earlier: pd.DataFrame) -> pd.DataFrame:
-    """The qualitative results of s. 4.1.4."""
-    rows = []
-    for metric in ("accuracy", "spearman", "top5", "top10"):
-        rows += tables.claim_rows(table, metric, "pm", f"PM has the highest {metric}")
-    rows += tables.claim_rows(table, "top3", "correlation", "return correlation leads the top-3 shortlists")
-    for metric in ("accuracy", "spearman", "top3"):
-        rows += tables.claim_rows(earlier, metric, "earlier_holdings", f"earlier holdings have the highest {metric}")
-    return pd.DataFrame(rows)
+    """Whether the paper's leading method also leads here, and earlier holdings stay ahead (s. 4.1.4)."""
+    earlier = earlier[earlier["metric"].isin(("accuracy", "spearman", "top3"))]
+    # The paper reports earlier holdings ahead of every return-based method.
+    earlier = earlier.assign(paper=(earlier["method"] == "earlier_holdings").astype(float))
+    return pd.concat([tables.paper_rankings(table), tables.paper_rankings(earlier)], ignore_index=True)
 
 
 def percentiles(n_patterns: int | None = None) -> tuple[pd.DataFrame, np.ndarray]:

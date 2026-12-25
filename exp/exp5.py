@@ -9,14 +9,8 @@ from src import plots, reported, tables
 
 
 def claims(table: pd.DataFrame) -> pd.DataFrame:
-    """The qualitative results of s. 4.1.3."""
-    rows = []
-    for metric in ("accuracy", "spearman"):
-        rows += tables.claim_rows(table, metric, "pm", f"PM has the highest {metric}")
-    rows += tables.claim_rows(table, "top3", "correlation", "return correlation leads the top-3 shortlists")
-    rows += tables.claim_rows(table, "top5", "pm", "PM leads the top-5 shortlists")
-    rows += tables.claim_rows(table, "top10", "pm", "PM leads the top-10 shortlists")
-    return pd.DataFrame(rows)
+    """Whether the method leading each cell of Tables 4 and 5 also leads here (s. 4.1.3)."""
+    return tables.paper_rankings(table)
 
 
 def main() -> None:

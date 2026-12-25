@@ -2,7 +2,7 @@ sample,measure,quarter,method,metric,value,paper,verdict,funds,pairs
 development,group,2025Q1,pm,accuracy,72.8585,73.06,reproduced,137,3249
 development,group,2025Q1,pm,spearman,0.608947,0.615,reproduced,137,3249
 development,group,2025Q1,pm,top3,53.0055,53.47,reproduced,137,3249
-development,group,2025Q1,pm,top5,49.4447,50.08,reproduced,137,3249
+development,group,2025Q1,pm,top5,49.4447,50.08,not reproduced,137,3249
 development,group,2025Q1,pm,top10,44.1717,44.84,reproduced,137,3249
 development,group,2025Q1,sharpe,accuracy,69.0747,68.99,reproduced,137,3249
 development,group,2025Q1,sharpe,spearman,0.526941,0.523,reproduced,137,3249
@@ -27,7 +27,7 @@ development,group,2025Q1,random,top10,26.0274,25.91,reproduced,137,3249
 development,group,2025Q2,pm,accuracy,72.8847,72.74,reproduced,137,3214
 development,group,2025Q2,pm,spearman,0.609046,0.607,reproduced,137,3214
 development,group,2025Q2,pm,top3,52.7961,53.06,reproduced,137,3214
-development,group,2025Q2,pm,top5,49.2499,49.84,reproduced,137,3214
+development,group,2025Q2,pm,top5,49.2499,49.84,not reproduced,137,3214
 development,group,2025Q2,pm,top10,43.9584,44.61,reproduced,137,3214
 development,group,2025Q2,sharpe,accuracy,69.0559,68.72,reproduced,137,3214
 development,group,2025Q2,sharpe,spearman,0.526533,0.518,reproduced,137,3214
@@ -77,7 +77,7 @@ development,group,2026Q1,random,top10,25.9839,25.92,reproduced,135,3146
 development,stock,2025Q1,pm,accuracy,70.909,71.49,reproduced,144,3394
 development,stock,2025Q1,pm,spearman,0.521227,0.54,reproduced,144,3394
 development,stock,2025Q1,pm,top3,22.2507,22.48,reproduced,144,3394
-development,stock,2025Q1,pm,top5,19.8146,20.4,reproduced,144,3394
+development,stock,2025Q1,pm,top5,19.8146,20.4,not reproduced,144,3394
 development,stock,2025Q1,pm,top10,16.6272,17.05,reproduced,144,3394
 development,stock,2025Q1,sharpe,accuracy,68.5786,68.3,reproduced,144,3394
 development,stock,2025Q1,sharpe,spearman,0.477956,0.47,reproduced,144,3394
@@ -102,8 +102,8 @@ development,stock,2025Q1,random,top10,7.49177,7.52,reproduced,144,3394
 development,stock,2025Q2,pm,accuracy,70.8046,71.33,reproduced,142,3293
 development,stock,2025Q2,pm,spearman,0.51983,0.537,reproduced,142,3293
 development,stock,2025Q2,pm,top3,22.4063,22.54,reproduced,142,3293
-development,stock,2025Q2,pm,top5,19.9154,20.56,reproduced,142,3293
-development,stock,2025Q2,pm,top10,16.5709,17.04,reproduced,142,3293
+development,stock,2025Q2,pm,top5,19.9154,20.56,not reproduced,142,3293
+development,stock,2025Q2,pm,top10,16.5709,17.04,not reproduced,142,3293
 development,stock,2025Q2,sharpe,accuracy,68.2704,68.01,reproduced,142,3293
 development,stock,2025Q2,sharpe,spearman,0.472536,0.465,reproduced,142,3293
 development,stock,2025Q2,sharpe,top3,21.7931,21.96,reproduced,142,3293
@@ -128,7 +128,7 @@ development,stock,2026Q1,pm,accuracy,75.1641,74.46,reproduced,140,3221
 development,stock,2026Q1,pm,spearman,0.621362,0.61,reproduced,140,3221
 development,stock,2026Q1,pm,top3,24.1294,23.77,reproduced,140,3221
 development,stock,2026Q1,pm,top5,21.9882,21.89,reproduced,140,3221
-development,stock,2026Q1,pm,top10,18.6746,18.78,reproduced,140,3221
+development,stock,2026Q1,pm,top10,18.6746,18.78,not reproduced,140,3221
 development,stock,2026Q1,sharpe,accuracy,71.4464,71.48,reproduced,140,3221
 development,stock,2026Q1,sharpe,spearman,0.55076,0.552,reproduced,140,3221
 development,stock,2026Q1,sharpe,top3,23.2198,23.39,reproduced,140,3221
@@ -142,7 +142,7 @@ development,stock,2026Q1,signed_sharpe,top10,14.3411,14.42,reproduced,140,3221
 development,stock,2026Q1,correlation,accuracy,68.3016,68.32,reproduced,140,3221
 development,stock,2026Q1,correlation,spearman,0.450649,0.451,reproduced,140,3221
 development,stock,2026Q1,correlation,top3,24.4083,24.46,reproduced,140,3221
-development,stock,2026Q1,correlation,top5,21.91,21.96,reproduced,140,3221
+development,stock,2026Q1,correlation,top5,21.91,21.96,not reproduced,140,3221
 development,stock,2026Q1,correlation,top10,17.9714,18.01,reproduced,140,3221
 development,stock,2026Q1,random,accuracy,50,50,reproduced,140,3221
 development,stock,2026Q1,random,spearman,0,0,reproduced,140,3221

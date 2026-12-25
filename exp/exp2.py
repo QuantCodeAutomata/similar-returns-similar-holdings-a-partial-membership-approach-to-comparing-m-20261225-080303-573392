@@ -57,7 +57,12 @@ def appendix_comparison() -> pd.DataFrame:
             "rho_hat": np.sort(fit["rho"].mean(axis=0)), "paper_rho_hat": np.sort(reported.RHO_HAT[name]),
         }
         for rank in range(k):
-            rows.append({"window": name, "K": k, "rank": rank + 1, **{c: v[rank] for c, v in columns.items()}})
+            values = {c: v[rank] for c, v in columns.items()}
+            rows.append({
+                "window": name, "K": k, "rank": rank + 1, **values,
+                "a_verdict": reported.verdict(values["a_hat"], values["paper_a_hat"]),
+                "rho_verdict": reported.verdict(values["rho_hat"], values["paper_rho_hat"]),
+            })
     return pd.DataFrame(rows)
 
 

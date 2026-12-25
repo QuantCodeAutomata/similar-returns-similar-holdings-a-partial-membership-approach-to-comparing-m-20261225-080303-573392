@@ -4,7 +4,7 @@ spline_ridge,same_pairs,group,2025Q1,sharpe_only,1495,1543,16.1702,16.14,13.4838
 spline_ridge,same_pairs,group,2025Q1,correlation_only,1495,1543,17.7461,17.72,14.209,reproduced
 spline_ridge,same_pairs,group,2025Q1,pm_only,1495,1543,16.6178,15.79,13.2451,reproduced
 spline_ridge,same_pairs,group,2025Q1,conventional,1495,1543,15.8024,15.79,12.1144,reproduced
-spline_ridge,same_pairs,group,2025Q1,conventional_pm,1495,1543,15.6564,16.1,11.9337,reproduced
+spline_ridge,same_pairs,group,2025Q1,conventional_pm,1495,1543,15.6564,16.1,11.9337,not reproduced
 spline_ridge,other_funds,group,2025Q1,mean,1652,1652,20.9579,21.03,17.6253,reproduced
 spline_ridge,other_funds,group,2025Q1,sharpe_only,1652,1652,16.4905,16.82,13.7476,reproduced
 spline_ridge,other_funds,group,2025Q1,correlation_only,1652,1652,18.935,19.02,14.5994,reproduced
@@ -16,13 +16,13 @@ spline_ridge,held_out,group,2025Q1,sharpe_only,3518,3681,17.8577,17.66,14.3401,r
 spline_ridge,held_out,group,2025Q1,correlation_only,3518,3681,18.0908,18.12,14.3398,reproduced
 spline_ridge,held_out,group,2025Q1,pm_only,3518,3681,17.5432,16.73,13.5991,reproduced
 spline_ridge,held_out,group,2025Q1,conventional,3518,3681,18.0909,17.9,13.9556,reproduced
-spline_ridge,held_out,group,2025Q1,conventional_pm,3518,3681,18.3064,17.25,13.9458,reproduced
+spline_ridge,held_out,group,2025Q1,conventional_pm,3518,3681,18.3064,17.25,13.9458,not reproduced
 spline_ridge,same_pairs,group,2025Q2,mean,1495,1495,20.0256,20.1,16.9373,reproduced
 spline_ridge,same_pairs,group,2025Q2,sharpe_only,1495,1495,16.2944,16.35,13.5346,reproduced
 spline_ridge,same_pairs,group,2025Q2,correlation_only,1495,1495,18.0091,18.13,14.3278,reproduced
 spline_ridge,same_pairs,group,2025Q2,pm_only,1495,1495,16.7498,16.15,13.1685,reproduced
 spline_ridge,same_pairs,group,2025Q2,conventional,1495,1495,15.9948,16.15,12.1565,reproduced
-spline_ridge,same_pairs,group,2025Q2,conventional_pm,1495,1495,15.8745,16.5,12.0675,reproduced
+spline_ridge,same_pairs,group,2025Q2,conventional_pm,1495,1495,15.8745,16.5,12.0675,not reproduced
 spline_ridge,other_funds,group,2025Q2,mean,1617,1668,21.0573,20.94,17.7627,reproduced
 spline_ridge,other_funds,group,2025Q2,sharpe_only,1617,1668,16.5821,16.79,13.8666,reproduced
 spline_ridge,other_funds,group,2025Q2,correlation_only,1617,1668,19.0267,19,14.7006,reproduced
@@ -34,13 +34,13 @@ spline_ridge,held_out,group,2025Q2,sharpe_only,3000,3290,18.6158,18.19,14.9897,r
 spline_ridge,held_out,group,2025Q2,correlation_only,3000,3290,18.7086,18.56,14.9024,reproduced
 spline_ridge,held_out,group,2025Q2,pm_only,3000,3290,18.3115,17.29,14.316,reproduced
 spline_ridge,held_out,group,2025Q2,conventional,3000,3290,18.9002,18.5,14.6252,reproduced
-spline_ridge,held_out,group,2025Q2,conventional_pm,3000,3290,19.0949,17.9,14.5718,reproduced
+spline_ridge,held_out,group,2025Q2,conventional_pm,3000,3290,19.0949,17.9,14.5718,not reproduced
 spline_ridge,same_pairs,group,2026Q1,mean,1540,1050,19.6948,19.22,16.7384,reproduced
 spline_ridge,same_pairs,group,2026Q1,sharpe_only,1540,1050,14.7825,14.93,12.4417,reproduced
 spline_ridge,same_pairs,group,2026Q1,correlation_only,1540,1050,17.1359,17,13.4959,reproduced
 spline_ridge,same_pairs,group,2026Q1,pm_only,1540,1050,13.8047,14.81,11.0526,reproduced
 spline_ridge,same_pairs,group,2026Q1,conventional,1540,1050,15.7672,16.15,12.7524,reproduced
-spline_ridge,same_pairs,group,2026Q1,conventional_pm,1540,1050,15.4186,16.49,11.8615,reproduced
+spline_ridge,same_pairs,group,2026Q1,conventional_pm,1540,1050,15.4186,16.49,11.8615,not reproduced
 spline_ridge,other_funds,group,2026Q1,mean,1606,1617,21.7095,21.76,18.3598,reproduced
 spline_ridge,other_funds,group,2026Q1,sharpe_only,1606,1617,15.6118,15.94,13.0941,reproduced
 spline_ridge,other_funds,group,2026Q1,correlation_only,1606,1617,18.9064,19.23,14.8526,reproduced
@@ -58,7 +58,7 @@ spline_ridge,same_pairs,stock,2025Q1,sharpe_only,1543,1543,9.61344,9.65,6.40344,
 spline_ridge,same_pairs,stock,2025Q1,correlation_only,1543,1543,10.1336,10.14,6.59868,reproduced
 spline_ridge,same_pairs,stock,2025Q1,pm_only,1543,1543,9.82788,9.64,5.88361,reproduced
 spline_ridge,same_pairs,stock,2025Q1,conventional,1543,1543,10.0098,9.87,6.63332,reproduced
-spline_ridge,same_pairs,stock,2025Q1,conventional_pm,1543,1543,10.7607,9.71,7.63652,partially reproduced
+spline_ridge,same_pairs,stock,2025Q1,conventional_pm,1543,1543,10.7607,9.71,7.63652,not reproduced
 spline_ridge,other_funds,stock,2025Q1,mean,1747,1747,14.1962,14.26,9.23967,reproduced
 spline_ridge,other_funds,stock,2025Q1,sharpe_only,1747,1747,12.834,13.05,8.1783,reproduced
 spline_ridge,other_funds,stock,2025Q1,correlation_only,1747,1747,13.8134,13.89,8.31195,reproduced
@@ -70,13 +70,13 @@ spline_ridge,held_out,stock,2025Q1,sharpe_only,4128,4128,10.9085,10.72,7.35812,r
 spline_ridge,held_out,stock,2025Q1,correlation_only,4128,4128,10.4801,10.5,6.79455,reproduced
 spline_ridge,held_out,stock,2025Q1,pm_only,4128,4128,10.6727,10.32,6.65103,reproduced
 spline_ridge,held_out,stock,2025Q1,conventional,4128,4128,11.0446,10.7,7.22158,reproduced
-spline_ridge,held_out,stock,2025Q1,conventional_pm,4128,4128,11.7848,10.28,7.84815,partially reproduced
+spline_ridge,held_out,stock,2025Q1,conventional_pm,4128,4128,11.7848,10.28,7.84815,not reproduced
 spline_ridge,same_pairs,stock,2025Q2,mean,1495,1495,11.1765,11.2,7.28137,reproduced
 spline_ridge,same_pairs,stock,2025Q2,sharpe_only,1495,1495,10.0605,10.09,6.53257,reproduced
 spline_ridge,same_pairs,stock,2025Q2,correlation_only,1495,1495,10.5729,10.59,6.72441,reproduced
 spline_ridge,same_pairs,stock,2025Q2,pm_only,1495,1495,10.2948,10.12,6.01365,reproduced
 spline_ridge,same_pairs,stock,2025Q2,conventional,1495,1495,10.4517,10.32,6.78009,reproduced
-spline_ridge,same_pairs,stock,2025Q2,conventional_pm,1495,1495,11.1764,10.18,7.82973,reproduced
+spline_ridge,same_pairs,stock,2025Q2,conventional_pm,1495,1495,11.1764,10.18,7.82973,not reproduced
 spline_ridge,other_funds,stock,2025Q2,mean,1696,1696,14.0871,14.18,9.25433,reproduced
 spline_ridge,other_funds,stock,2025Q2,sharpe_only,1696,1696,12.7113,12.96,8.19408,reproduced
 spline_ridge,other_funds,stock,2025Q2,correlation_only,1696,1696,13.6842,13.79,8.30175,reproduced
@@ -88,7 +88,7 @@ spline_ridge,held_out,stock,2025Q2,sharpe_only,3623,3623,11.6977,11.48,7.8851,re
 spline_ridge,held_out,stock,2025Q2,correlation_only,3623,3623,11.2109,11.23,7.22719,reproduced
 spline_ridge,held_out,stock,2025Q2,pm_only,3623,3623,11.4887,11.1,7.18164,reproduced
 spline_ridge,held_out,stock,2025Q2,conventional,3623,3623,11.7484,11.42,7.66389,reproduced
-spline_ridge,held_out,stock,2025Q2,conventional_pm,3623,3623,12.4004,10.98,8.24393,partially reproduced
+spline_ridge,held_out,stock,2025Q2,conventional_pm,3623,3623,12.4004,10.98,8.24393,not reproduced
 spline_ridge,same_pairs,stock,2026Q1,mean,1540,1050,11.1851,10.55,7.40057,reproduced
 spline_ridge,same_pairs,stock,2026Q1,sharpe_only,1540,1050,9.56736,9.09,6.30925,reproduced
 spline_ridge,same_pairs,stock,2026Q1,correlation_only,1540,1050,10.7792,10.23,6.45832,reproduced
@@ -106,4 +106,4 @@ spline_ridge,held_out,stock,2026Q1,sharpe_only,3163,3163,11.1905,11.36,7.45181,r
 spline_ridge,held_out,stock,2026Q1,correlation_only,3163,3163,12.465,12.52,7.63892,reproduced
 spline_ridge,held_out,stock,2026Q1,pm_only,3163,3163,10.625,10.76,7.04568,reproduced
 spline_ridge,held_out,stock,2026Q1,conventional,3163,3163,11.7092,11.53,8.97254,reproduced
-spline_ridge,held_out,stock,2026Q1,conventional_pm,3163,3163,11.9046,11.38,9.34974,reproduced
+spline_ridge,held_out,stock,2026Q1,conventional_pm,3163,3163,11.9046,11.38,9.34974,not reproduced

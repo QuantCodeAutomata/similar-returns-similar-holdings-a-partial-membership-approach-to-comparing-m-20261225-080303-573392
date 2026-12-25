@@ -1,7 +1,7 @@
 measure,model,metric,value,paper,verdict
 group,conventional,rmse,22.462,22.64,reproduced
-group,conventional_pm,rmse,22.2399,23.3,reproduced
+group,conventional_pm,rmse,22.2399,23.3,not reproduced
 stock,conventional,rmse,11.7092,11.53,reproduced
-stock,conventional_pm,rmse,12.1193,11.38,reproduced
+stock,conventional_pm,rmse,12.1193,11.38,not reproduced
 stock,conventional,mae,8.97254,8.21,reproduced
 stock,conventional_pm,mae,9.54745,8.3,partially reproduced

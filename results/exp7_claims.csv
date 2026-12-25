@@ -1,19 +1,19 @@
-claim,measure,quarter,holds,leader
-development: PM selects the lowest later overlap,group,2025Q1,True,pm
-development: PM selects the lowest later overlap,group,2025Q2,True,pm
-development: PM selects the lowest later overlap,group,2026Q1,False,sharpe
-development: PM selects the lowest later overlap,stock,2025Q1,True,pm
-development: PM selects the lowest later overlap,stock,2025Q2,True,pm
-development: PM selects the lowest later overlap,stock,2026Q1,False,sharpe
-held_out: PM selects the lowest later overlap,group,2025Q1,True,pm
-held_out: PM selects the lowest later overlap,group,2025Q2,True,pm
-held_out: PM selects the lowest later overlap,group,2026Q1,True,pm
-held_out: PM selects the lowest later overlap,stock,2025Q1,True,pm
-held_out: PM selects the lowest later overlap,stock,2025Q2,True,pm
-held_out: PM selects the lowest later overlap,stock,2026Q1,True,pm
-held_out: earlier holdings select the lowest later overlap,group,2025Q1,True,earlier_holdings
-held_out: earlier holdings select the lowest later overlap,group,2025Q2,True,earlier_holdings
-held_out: earlier holdings select the lowest later overlap,group,2026Q1,True,earlier_holdings
-held_out: earlier holdings select the lowest later overlap,stock,2025Q1,True,earlier_holdings
-held_out: earlier holdings select the lowest later overlap,stock,2025Q2,True,earlier_holdings
-held_out: earlier holdings select the lowest later overlap,stock,2026Q1,True,earlier_holdings
+measure,quarter,metric,paper_leader,leader,holds,sample
+group,2025Q1,least_similar_overlap,pm,pm,True,development
+group,2025Q2,least_similar_overlap,pm,pm,True,development
+group,2026Q1,least_similar_overlap,pm,sharpe,False,development
+stock,2025Q1,least_similar_overlap,pm,pm,True,development
+stock,2025Q2,least_similar_overlap,pm,pm,True,development
+stock,2026Q1,least_similar_overlap,pm,sharpe,False,development
+group,2025Q1,least_similar_overlap,pm,pm,True,held_out
+group,2025Q2,least_similar_overlap,pm,pm,True,held_out
+group,2026Q1,least_similar_overlap,pm,pm,True,held_out
+stock,2025Q1,least_similar_overlap,pm,pm,True,held_out
+stock,2025Q2,least_similar_overlap,pm,pm,True,held_out
+stock,2026Q1,least_similar_overlap,pm,pm,True,held_out
+group,2025Q1,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
+group,2025Q2,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
+group,2026Q1,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
+stock,2025Q1,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
+stock,2025Q2,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
+stock,2026Q1,least_similar_overlap,earlier_holdings,earlier_holdings,True,"held_out, earlier reports"
