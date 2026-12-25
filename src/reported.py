@@ -173,6 +173,8 @@ EARLIER_CONCENTRATION = {
 }
 
 # Tables 14-16 (OLS) and 23-25 (spline-ridge): RMSE in percentage points, {method: {group: {model: COLUMNS}}}.
+# s. 5: funds with complete returns in the fitting window, funds and pairs in the regression
+FITTING = {"fit_2024": (148, 60, 1592), "fit_2025": (147, 50, 1097)}
 FORECAST_PAIRS = {
     "same_pairs": (1543, 1495, 1050, 1543, 1495, 1050),
     "other_funds": (1652, 1668, 1617, 1747, 1696, 1681),

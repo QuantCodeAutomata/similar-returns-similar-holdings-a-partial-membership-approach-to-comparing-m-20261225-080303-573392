@@ -1,0 +1,37 @@
+fit_set,measure,quarter,fit_pairs,paper_fit_pairs,group,model,pairs,paper_pairs,rmse,paper_rmse,verdict
+all reports,group,2026Q1,1698,1097,same_pairs,mean,1540,1050,19.6948,19.22,reproduced
+all reports,group,2026Q1,1698,1097,same_pairs,conventional,1540,1050,15.4759,15.78,reproduced
+all reports,group,2026Q1,1698,1097,same_pairs,conventional_pm,1540,1050,14.3289,14.62,reproduced
+all reports,group,2026Q1,1698,1097,other_funds,mean,1606,1617,21.7095,21.76,reproduced
+all reports,group,2026Q1,1698,1097,other_funds,conventional,1606,1617,15.6299,15.91,reproduced
+all reports,group,2026Q1,1698,1097,other_funds,conventional_pm,1606,1617,14.5915,13.85,reproduced
+all reports,group,2026Q1,1698,1097,held_out,mean,2997,2917,20.5047,20.58,reproduced
+all reports,group,2026Q1,1698,1097,held_out,conventional,2997,2917,17.7335,17.75,reproduced
+all reports,group,2026Q1,1698,1097,held_out,conventional_pm,2997,2917,16.6964,16.39,reproduced
+reduced,group,2026Q1,1097,1097,same_pairs,mean,1050,1050,19.1662,19.22,reproduced
+reduced,group,2026Q1,1097,1097,same_pairs,conventional,1050,1050,15.7604,15.78,reproduced
+reduced,group,2026Q1,1097,1097,same_pairs,conventional_pm,1050,1050,14.9073,14.62,reproduced
+reduced,group,2026Q1,1097,1097,other_funds,mean,1606,1617,21.7411,21.76,reproduced
+reduced,group,2026Q1,1097,1097,other_funds,conventional,1606,1617,15.9443,15.91,reproduced
+reduced,group,2026Q1,1097,1097,other_funds,conventional_pm,1606,1617,15.0754,13.85,reproduced
+reduced,group,2026Q1,1097,1097,held_out,mean,2997,2917,20.4718,20.58,reproduced
+reduced,group,2026Q1,1097,1097,held_out,conventional,2997,2917,17.8023,17.75,reproduced
+reduced,group,2026Q1,1097,1097,held_out,conventional_pm,2997,2917,16.8117,16.39,reproduced
+all reports,stock,2026Q1,1698,1097,same_pairs,mean,1540,1050,11.1851,10.55,reproduced
+all reports,stock,2026Q1,1698,1097,same_pairs,conventional,1540,1050,9.64058,9.25,reproduced
+all reports,stock,2026Q1,1698,1097,same_pairs,conventional_pm,1540,1050,9.30368,8.92,reproduced
+all reports,stock,2026Q1,1698,1097,other_funds,mean,1681,1681,15.1924,15.4,reproduced
+all reports,stock,2026Q1,1698,1097,other_funds,conventional,1681,1681,12.8092,13.22,reproduced
+all reports,stock,2026Q1,1698,1097,other_funds,conventional_pm,1681,1681,12.6739,12.83,reproduced
+all reports,stock,2026Q1,1698,1097,held_out,mean,3163,3163,12.2415,12.34,reproduced
+all reports,stock,2026Q1,1698,1097,held_out,conventional,3163,3163,11.1626,11.22,reproduced
+all reports,stock,2026Q1,1698,1097,held_out,conventional_pm,3163,3163,10.9065,10.81,reproduced
+reduced,stock,2026Q1,1097,1097,same_pairs,mean,1050,1050,10.5485,10.55,reproduced
+reduced,stock,2026Q1,1097,1097,same_pairs,conventional,1050,1050,9.24211,9.25,reproduced
+reduced,stock,2026Q1,1097,1097,same_pairs,conventional_pm,1050,1050,8.97705,8.92,reproduced
+reduced,stock,2026Q1,1097,1097,other_funds,mean,1681,1681,15.3585,15.4,reproduced
+reduced,stock,2026Q1,1097,1097,other_funds,conventional,1681,1681,13.1782,13.22,reproduced
+reduced,stock,2026Q1,1097,1097,other_funds,conventional_pm,1681,1681,13.0564,12.83,reproduced
+reduced,stock,2026Q1,1097,1097,held_out,mean,3163,3163,12.3326,12.34,reproduced
+reduced,stock,2026Q1,1097,1097,held_out,conventional,3163,3163,11.2016,11.22,reproduced
+reduced,stock,2026Q1,1097,1097,held_out,conventional_pm,3163,3163,10.9805,10.81,reproduced

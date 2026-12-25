@@ -106,6 +106,9 @@ FIT_FILING_WINDOWS = {  # first and last filing date of the fitting reports, pap
     "2022-03-31": ("2022-05-23", "2022-05-31"),
     "2023-03-31": ("2023-05-22", "2023-05-26"),
 }
+# Fitting-set sensitivity of the Dec. 2025 regression: dropping these funds gives the paper's 1,097 pairs.
+FIT_SENSITIVITY_FAMILY = "T. Rowe Price"  # family left out; the paper does not specify which reports are absent
+FIT_SENSITIVITY_TICKER = "JPFAX"  # one further fund left out; not specified in the paper
 RETURN_DATA_QUARTERS = tuple(  # N-PORT data-set quarters (by filing date) providing monthly returns
     f"{year}q{quarter}" for year in range(2020, 2026) for quarter in range(1, 5) if (year, quarter) >= (2020, 2)
 )

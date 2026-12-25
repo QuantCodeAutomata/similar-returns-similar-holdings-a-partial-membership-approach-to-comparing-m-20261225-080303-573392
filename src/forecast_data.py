@@ -10,33 +10,40 @@ FIT_OF = {"eval_2024": ("fit_2024", "2022-03-31"), "eval_2025": ("fit_2025", "20
 GROUPS = ("same_pairs", "other_funds", "held_out")
 
 
-def score_matrices(period: str, sample: str) -> dict[str, pd.DataFrame]:
+def patterns_of(window: str, paper_k: bool) -> int:
+    """The paper's K of a window if ``paper_k``, otherwise the K selected by WAIC_m."""
+    return reported.SELECTED_K[window] if paper_k else fits.selected_k(window)
+
+
+def score_matrices(period: str, sample: str, paper_k: bool = False) -> dict[str, pd.DataFrame]:
     """The five conventional scores and the PM score of one window."""
     styles = peers.style_scores(period, sample)
     scores = {name: styles[name] for name in forecasting.CONVENTIONAL}
-    scores["pm"] = peers.pm_scores(period, sample)
+    scores["pm"] = peers.pm_scores(period, sample, patterns_of(period, paper_k))
     return scores
 
 
-def fitting_pairs(period: str, measure: str, chain: int | None = None) -> pd.DataFrame:
+def fitting_pairs(period: str, measure: str, chain: int | None = None, paper_k: bool = False) -> pd.DataFrame:
     """Regression pairs for decision window ``period``; ``chain`` restricts the PM score to one MCMC chain."""
     fit_window, date = FIT_OF[period]
-    scores = score_matrices(fit_window, "development")
+    scores = score_matrices(fit_window, "development", paper_k)
     tickers = peers.window_returns(fit_window, "development").index
     if chain is not None:
-        fit = fits.load_fit(fit_window, fits.selected_k(fit_window))
-        tau = peers.development_tau(fit_window)[:, fit["chain"] == chain]
+        k_num = patterns_of(fit_window, paper_k)
+        tau = peers.development_tau(fit_window, k_num)[:, fits.load_fit(fit_window, k_num)["chain"] == chain]
         scores["pm"] = pd.DataFrame(membership.membership_overlap(tau), index=tickers, columns=tickers)
     return forecasting.pair_table(scores, study.fitting_overlap(date, measure, tickers))
 
 
-def evaluation_pairs(period: str, quarter: str, measure: str, fitting: pd.DataFrame) -> dict[str, pd.DataFrame]:
+def evaluation_pairs(
+    period: str, quarter: str, measure: str, fitting: pd.DataFrame, paper_k: bool = False,
+) -> dict[str, pd.DataFrame]:
     """The three evaluation groups of one quarter (paper s. 5.1-5.3)."""
     development = forecasting.pair_table(
-        score_matrices(period, "development"), peers.later_overlap(period, quarter, measure, "development")
+        score_matrices(period, "development", paper_k), peers.later_overlap(period, quarter, measure, "development")
     )
     held_out = forecasting.pair_table(
-        score_matrices(period, "held_out"), peers.later_overlap(period, quarter, measure, "held_out")
+        score_matrices(period, "held_out", paper_k), peers.later_overlap(period, quarter, measure, "held_out")
     )
     return {**forecasting.development_groups(development, fitting), "held_out": held_out}
 
@@ -48,23 +55,55 @@ def fitting_summary() -> pd.DataFrame:
         for measure in peers.MEASURES:
             fitting = fitting_pairs(period, measure)
             funds = len(set(fitting["ticker_a"]) | set(fitting["ticker_b"]))
+            returns = peers.window_returns(fit_window, "development")
+            complete_funds, paper_funds, paper_pairs = reported.FITTING[fit_window]
             rows.append({
-                "fit_window": fit_window, "holdings_date": date, "measure": measure, "funds": funds,
-                "pairs": len(fitting), "months": peers.window_returns(fit_window, "development").shape[1],
-                "K": fits.selected_k(fit_window), "mean_overlap": float(fitting["overlap"].mean()),
+                "fit_window": fit_window, "holdings_date": date, "measure": measure,
+                "complete_funds": len(returns), "paper_complete_funds": complete_funds,
+                "funds": funds, "paper_funds": paper_funds, "pairs": len(fitting), "paper_pairs": paper_pairs,
+                "months": returns.shape[1], "K": fits.selected_k(fit_window),
+                "mean_overlap": float(fitting["overlap"].mean()),
             })
     return pd.DataFrame(rows)
 
 
-def forecast_table(method: str) -> pd.DataFrame:
+def fitting_set_sensitivity(method: str) -> pd.DataFrame:
+    """Dec. 2025 forecasts fitted with all March 2023 reports and without the funds in the config."""
+    period, quarter = "eval_2025", "2026Q1"
+    family = study.families("development")
+    dropped = set(family.index[family == config.FIT_SENSITIVITY_FAMILY]) | {config.FIT_SENSITIVITY_TICKER}
+    rows = []
+    for measure in peers.MEASURES:
+        everything = fitting_pairs(period, measure)
+        reduced = everything[~everything["ticker_a"].isin(dropped) & ~everything["ticker_b"].isin(dropped)]
+        position = reported.column(measure, quarter)
+        for fit_set, fitting in (("all reports", everything), ("reduced", reduced)):
+            models = forecasting.fit_models(fitting, method)
+            for group, pairs in evaluation_pairs(period, quarter, measure, fitting).items():
+                for model, result in forecasting.evaluate(models, pairs).items():
+                    if model not in ("mean", "conventional", "conventional_pm"):
+                        continue
+                    paper = reported.FORECAST_RMSE[method][group][model][position]
+                    rows.append({
+                        "fit_set": fit_set, "measure": measure, "quarter": quarter,
+                        "fit_pairs": len(fitting), "paper_fit_pairs": reported.FITTING["fit_2025"][2],
+                        "group": group, "model": model, "pairs": len(pairs),
+                        "paper_pairs": reported.FORECAST_PAIRS[group][position],
+                        "rmse": result["rmse"], "paper_rmse": paper,
+                        "verdict": reported.verdict(result["rmse"], paper),
+                    })
+    return pd.DataFrame(rows)
+
+
+def forecast_table(method: str, paper_k: bool = False) -> pd.DataFrame:
     """RMSE and MAE of every model, group, measure and quarter for 'ols' or 'spline_ridge'."""
     rows = []
     for measure, quarter in reported.COLUMNS:
         period = dict(config.EVALUATIONS)[quarter]
-        fitting = fitting_pairs(period, measure)
+        fitting = fitting_pairs(period, measure, paper_k=paper_k)
         models = forecasting.fit_models(fitting, method)
         position = reported.column(measure, quarter)
-        for group, pairs in evaluation_pairs(period, quarter, measure, fitting).items():
+        for group, pairs in evaluation_pairs(period, quarter, measure, fitting, paper_k).items():
             for model, result in forecasting.evaluate(models, pairs).items():
                 paper = reported.FORECAST_RMSE[method][group][model][position]
                 rows.append({

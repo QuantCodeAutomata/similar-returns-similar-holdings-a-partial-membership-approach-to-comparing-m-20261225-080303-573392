@@ -116,6 +116,7 @@ def main() -> None:
     family_runs = pd.concat([family_sensitivity(m) for m in forecasting.METHODS], ignore_index=True)
     tables.save({
         "exp9_forecasts": table,
+        "exp9_paper_k_forecasts": forecast_data.forecast_table(METHOD, paper_k=True),
         "exp9_pm_changes": both,
         "exp9_carry_forward": forecast_data.carry_forward_table(method=METHOD),
         "exp9_text_values": text_values(table),
