@@ -26,36 +26,70 @@ def zero_sum_basis(n_months: int) -> np.ndarray:
 
 
 @numba.njit(cache=True)
-def _update_memberships(z, lam, q, a, rho, log_g, mu, step, adapt, target):
-    """Random-walk Metropolis on each log g_ik with incremental fitted returns."""
+def _fit_state(log_g, rho, gram, cross, tau, v):
+    """Fill tau and v = G tau; return (total weight, b'tau, tau'G tau).
+
+    With G = Lambda Lambda' and b = Lambda z, the residual sum of squares of a fund
+    is z'z - 2 b'tau + tau'G tau, so a proposal for one weight costs O(1).
+    """
+    k_num = log_g.shape[0]
+    total = 0.0
+    for k in range(k_num):
+        tau[k] = rho[k] * math.exp(log_g[k])
+        total += tau[k]
+    bt = 0.0
+    for k in range(k_num):
+        tau[k] /= total
+        bt += cross[k] * tau[k]
+    tgt = 0.0
+    for k in range(k_num):
+        acc = 0.0
+        for h in range(k_num):
+            acc += gram[k, h] * tau[h]
+        v[k] = acc
+        tgt += tau[k] * acc
+    return total, bt, tgt
+
+
+@numba.njit(cache=True)
+def _update_memberships(zz, cross, gram, q, a, rho, log_g, step, adapt, target):
+    """Random-walk Metropolis on each log g_ik."""
     n, k_num = log_g.shape
+    tau, v = np.empty(k_num), np.empty(k_num)
+    spare_tau, spare_v = np.empty(k_num), np.empty(k_num)
     for i in range(n):
-        weight = rho * np.exp(log_g[i])
-        total = weight.sum()
-        mu_i = weight @ lam / total
-        ss = np.sum((z[i] - mu_i) ** 2)
+        total, bt, tgt = _fit_state(log_g[i], rho, gram, cross[i], tau, v)
+        ss = zz[i] - 2.0 * bt + tgt
         for k in range(k_num):
-            proposal = log_g[i, k] + step[i, k] * np.random.standard_normal()
+            current = log_g[i, k]
+            proposal = current + step[i, k] * np.random.standard_normal()
             accepted = 0.0
             if proposal > LOG_G_FLOOR and proposal < 50.0:
-                delta = rho[k] * (np.exp(proposal) - np.exp(log_g[i, k]))
-                new_total = total + delta
-                if new_total > 0.0:
-                    new_mu = (mu_i * total + delta * lam[k]) / new_total
-                    new_ss = np.sum((z[i] - new_mu) ** 2)
-                    log_ratio = (
-                        a[k] * (proposal - log_g[i, k])
-                        - (np.exp(proposal) - np.exp(log_g[i, k]))
-                        - 0.5 * q[i] * (new_ss - ss)
+                d = rho[k] * (math.exp(proposal) - math.exp(current)) / total
+                scale = 1.0 + d
+                if scale > 1e-6:
+                    new_ss = (
+                        zz[i]
+                        - 2.0 * (bt + d * cross[i, k]) / scale
+                        + (tgt + 2.0 * d * v[k] + d * d * gram[k, k]) / (scale * scale)
                     )
-                    if np.log(np.random.random()) < log_ratio:
-                        log_g[i, k] = proposal
-                        mu_i, ss, accepted = new_mu, new_ss, 1.0
-                        # Recompute the total to avoid cancellation when one weight dominates.
-                        total = np.sum(rho * np.exp(log_g[i]))
+                else:  # the dominant weight is being removed: avoid cancellation
+                    log_g[i, k] = proposal
+                    _, new_bt, new_tgt = _fit_state(log_g[i], rho, gram, cross[i], spare_tau, spare_v)
+                    log_g[i, k] = current
+                    new_ss = zz[i] - 2.0 * new_bt + new_tgt
+                log_ratio = (
+                    a[k] * (proposal - current)
+                    - (math.exp(proposal) - math.exp(current))
+                    - 0.5 * q[i] * (new_ss - ss)
+                )
+                if math.log(np.random.random()) < log_ratio:
+                    log_g[i, k] = proposal
+                    accepted = 1.0
+                    total, bt, tgt = _fit_state(log_g[i], rho, gram, cross[i], tau, v)
+                    ss = zz[i] - 2.0 * bt + tgt
             if adapt > 0.0:
-                step[i, k] = min(max(step[i, k] * np.exp(adapt * (accepted - target)), 1e-3), 20.0)
-        mu[i] = mu_i
+                step[i, k] = min(max(step[i, k] * math.exp(adapt * (accepted - target)), 1e-3), 20.0)
 
 
 @numba.njit(cache=True)
@@ -93,49 +127,45 @@ def _update_shapes(log_g, a, step, adapt, target, prior_shape, prior_rate):
 
 
 @numba.njit(cache=True)
-def _sum_squares(z, lam, log_g, rho):
-    n = log_g.shape[0]
-    ss = np.empty(n)
-    mu = np.empty_like(z)
+def _sum_squares(zz, cross, gram, log_g, rho):
+    """Residual sum of squares of every fund, with the per-fund quantities behind it."""
+    n, k_num = log_g.shape
+    ss, totals, bt, tgt = np.empty(n), np.empty(n), np.empty(n), np.empty(n)
+    v = np.empty((n, k_num))
+    tau = np.empty(k_num)
     for i in range(n):
-        weight = rho * np.exp(log_g[i])
-        mu[i] = weight @ lam / weight.sum()
-        ss[i] = np.sum((z[i] - mu[i]) ** 2)
-    return ss, mu
+        totals[i], bt[i], tgt[i] = _fit_state(log_g[i], rho, gram, cross[i], tau, v[i])
+        ss[i] = zz[i] - 2.0 * bt[i] + tgt[i]
+    return ss, totals, bt, tgt, v
 
 
 @numba.njit(cache=True)
-def _update_scales(z, lam, q, a, log_g, log_rho, step, joint_step, adapt, target, prior_sd):
+def _update_scales(zz, cross, gram, q, a, log_g, log_rho, step, joint_step, adapt, target, prior_sd):
     """Metropolis on log rho_k (k < K) and a joint (rho_k c, g_ik / c) move that keeps tau fixed."""
     n, k_num = log_g.shape
     rho = np.exp(log_rho)
-    ss, mu = _sum_squares(z, lam, log_g, rho)
-    totals = np.empty(n)
-    for i in range(n):
-        totals[i] = np.sum(rho * np.exp(log_g[i]))
-    new_mu = np.empty_like(mu)
-    new_ss = np.empty(n)
-    new_totals = np.empty(n)
+    ss, totals, bt, tgt, v = _sum_squares(zz, cross, gram, log_g, rho)
     for k in range(k_num - 1):
         proposal = log_rho[k] + step[k] * np.random.standard_normal()
         log_ratio = -0.5 * (proposal**2 - log_rho[k] ** 2) / prior_sd**2
         valid = True
         for i in range(n):
-            delta = (np.exp(proposal) - np.exp(log_rho[k])) * np.exp(log_g[i, k])
-            new_totals[i] = totals[i] + delta
-            if new_totals[i] <= 0.0:
-                valid = False
+            d = (math.exp(proposal) - math.exp(log_rho[k])) * math.exp(log_g[i, k]) / totals[i]
+            scale = 1.0 + d
+            if scale <= 1e-6:
+                valid = False  # would remove almost all of a fund's weight
                 break
-            new_mu[i] = (mu[i] * totals[i] + delta * lam[k]) / new_totals[i]
-            new_ss[i] = np.sum((z[i] - new_mu[i]) ** 2)
-            log_ratio -= 0.5 * q[i] * (new_ss[i] - ss[i])
+            new_ss = (
+                zz[i]
+                - 2.0 * (bt[i] + d * cross[i, k]) / scale
+                + (tgt[i] + 2.0 * d * v[i, k] + d * d * gram[k, k]) / (scale * scale)
+            )
+            log_ratio -= 0.5 * q[i] * (new_ss - ss[i])
         accepted = 0.0
-        if valid and np.log(np.random.random()) < log_ratio:
+        if valid and math.log(np.random.random()) < log_ratio:
             log_rho[k], accepted = proposal, 1.0
             rho = np.exp(log_rho)
-            for i in range(n):
-                mu[i], ss[i] = new_mu[i], new_ss[i]
-                totals[i] = np.sum(rho * np.exp(log_g[i]))
+            ss, totals, bt, tgt, v = _sum_squares(zz, cross, gram, log_g, rho)
         if adapt > 0.0:
             step[k] = min(max(step[k] * np.exp(adapt * (accepted - target)), 1e-3), 5.0)
 
@@ -167,6 +197,9 @@ def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target)
     dims = n_months - 1
     prior_a_shape, prior_a_rate, prior_rho_sd, prior_q_shape, prior_q_rate, prior_beta_sd = priors
     y = z @ basis
+    zz = np.empty(n)
+    for i in range(n):
+        zz[i] = np.sum(z[i] ** 2)
 
     a = np.ones(k_num)
     log_rho = np.zeros(k_num)
@@ -213,13 +246,14 @@ def _run_chain(z, basis, k_num, n_iter, burn, thin, seed, steps, priors, target)
         beta = mean + np.linalg.solve(chol.T, noise)
         lam = beta @ basis.T
 
-        mu = np.empty_like(z)
-        _update_memberships(z, lam, q, a, rho, log_g, mu, step_g, adapt, target)
+        gram = lam @ lam.T
+        cross = z @ lam.T
+        _update_memberships(zz, cross, gram, q, a, rho, log_g, step_g, adapt, target)
         _update_shapes(log_g, a, step_a, adapt, target, prior_a_shape, prior_a_rate)
-        _update_scales(z, lam, q, a, log_g, log_rho, step_rho, joint_step, adapt, target, prior_rho_sd)
+        _update_scales(zz, cross, gram, q, a, log_g, log_rho, step_rho, joint_step, adapt, target, prior_rho_sd)
 
         rho = np.exp(log_rho)
-        ss, _ = _sum_squares(z, lam, log_g, rho)
+        ss = _sum_squares(zz, cross, gram, log_g, rho)[0]
         for i in range(n):
             q[i] = np.random.gamma(prior_q_shape + dims / 2.0, 1.0 / (prior_q_rate + ss[i] / 2.0))
 
@@ -305,27 +339,31 @@ def _marginal_draw(z, lam, q, a, rho, centres, concentration, n_samples, n_prior
     prior_share = n_prior / total_samples
     kernel_share = per_kernel / total_samples
     out = np.empty(n)
-    tilt = np.empty((n_kernels, k_num))
-    constant = np.empty(n_kernels)
+    tilt = np.empty((k_num, n_kernels))
+    base = np.empty(n_kernels)
+    log_prior_share = np.log(prior_share) if prior_share > 0.0 else -np.inf
     values = np.empty(total_samples)
     log_u = np.empty(k_num)
     shape = np.empty(k_num)
-    mu = np.empty(n_months)
+    weight = np.empty(k_num)
     terms = np.empty(n_kernels + 1)
+    gram = lam @ lam.T
     for i in range(n):
+        cross = lam @ z[i]
+        zz = z[i] @ z[i]
         for m in range(n_kernels):
             total = 0.0
             for k in range(k_num):
-                tilt[m, k] = concentration[m] * centres[i, m, k]
-                total += a[k] + tilt[m, k]
-            # log density ratio kernel / prior = constant + tilt . log u
-            constant[m] = math.lgamma(total) - log_prior_const
+                tilt[k, m] = concentration[m] * centres[i, m, k]
+                total += a[k] + tilt[k, m]
+            # log share * density ratio kernel / prior = base + tilt . log u
+            base[m] = np.log(kernel_share) + math.lgamma(total) - log_prior_const
             for k in range(k_num):
-                constant[m] -= math.lgamma(a[k] + tilt[m, k])
+                base[m] -= math.lgamma(a[k] + tilt[k, m])
         for r in range(total_samples):
             kernel = -1 if r < n_prior else (r - n_prior) // per_kernel
             for k in range(k_num):
-                shape[k] = a[k] if kernel < 0 else a[k] + tilt[kernel, k]
+                shape[k] = a[k] if kernel < 0 else a[k] + tilt[k, kernel]
             top = -np.inf
             for k in range(k_num):
                 # Gamma(s) = Gamma(s + 1) * U^(1/s), in logs to avoid underflow for small shapes.
@@ -337,24 +375,22 @@ def _marginal_draw(z, lam, q, a, rho, centres, concentration, n_samples, n_prior
             total = 0.0
             for k in range(k_num):
                 log_u[k] -= top + np.log(norm)
-                total += rho[k] * np.exp(log_u[k])
-            mu[:] = 0.0
+                weight[k] = rho[k] * np.exp(log_u[k])
+                total += weight[k]
+            ss = zz
             for k in range(k_num):
-                weight = rho[k] * np.exp(log_u[k]) / total
-                for j in range(n_months):
-                    mu[j] += weight * lam[k, j]
-            ss = 0.0
-            for j in range(n_months):
-                ss += (z[i, j] - mu[j]) ** 2
+                quadratic = 0.0
+                for h in range(k_num):
+                    quadratic += gram[k, h] * weight[h]
+                ss += weight[k] / total * (quadratic / total - 2.0 * cross[k])
             # Mixture density relative to the prior Dirichlet(a).
-            terms[0] = np.log(prior_share)
-            peak = terms[0]
+            terms[0] = log_prior_share
             for m in range(n_kernels):
-                value = np.log(kernel_share) + constant[m]
-                for k in range(k_num):
-                    value += tilt[m, k] * log_u[k]
-                terms[m + 1] = value
-                peak = max(peak, value)
+                terms[m + 1] = base[m]
+            for k in range(k_num):
+                for m in range(n_kernels):
+                    terms[m + 1] += tilt[k, m] * log_u[k]
+            peak = terms.max()
             mixture = 0.0
             for m in range(n_kernels + 1):
                 mixture += np.exp(terms[m] - peak)
@@ -372,12 +408,14 @@ def latent_dirichlet(tau: np.ndarray, rho: np.ndarray) -> np.ndarray:
 
 def marginal_loglik(
     z: np.ndarray, draws: dict, n_samples: int = config.WAIC_SAMPLES, seed: int = config.SEED,
-    n_threads: int = config.N_THREADS,
+    n_threads: int = config.N_THREADS, indices: np.ndarray | None = None,
 ) -> np.ndarray:
     """log f_i^m(s): each fund's likelihood averaged over its membership prior, draws x funds.
 
     The integral over tau ~ ScaledDirichlet(a, rho) is estimated by importance
     sampling; shared parameters and the residual precision q_i stay fixed at the draw.
+    ``indices`` restricts the evaluation to some draws (default: all), with the
+    same proposal kernels.
     """
     u = latent_dirichlet(draws["tau"], draws["rho"])
     chain = draws.get("chain", np.zeros(len(u), dtype=int))
@@ -398,13 +436,31 @@ def marginal_loglik(
         )
 
     with ThreadPoolExecutor(n_threads) as pool:
-        return np.stack(list(pool.map(one, range(len(u)))))
+        return np.stack(list(pool.map(one, range(len(u)) if indices is None else indices)))
 
 
-def waic(log_likelihood: np.ndarray) -> dict:
-    """WAIC on the deviance scale from a draws x funds matrix of log likelihoods."""
+def waic(log_likelihood: np.ndarray, noise_variance: np.ndarray | None = None) -> dict:
+    """WAIC on the deviance scale from a draws x funds matrix of log likelihoods.
+
+    ``noise_variance`` is the Monte Carlo variance of each fund's estimated log
+    likelihood; it inflates the across-draw variance and is removed from the penalty.
+    """
     if log_likelihood.ndim != 2 or len(log_likelihood) < 2:
         raise ValueError("need at least two draws")
     lppd = (logsumexp(log_likelihood, axis=0) - np.log(len(log_likelihood))).sum()
-    penalty = log_likelihood.var(axis=0, ddof=1).sum()
+    variance = log_likelihood.var(axis=0, ddof=1)
+    if noise_variance is not None:
+        variance = np.clip(variance - noise_variance, 0.0, None)
+    penalty = variance.sum()
     return {"waic": float(-2.0 * (lppd - penalty)), "lppd": float(lppd), "penalty": float(penalty)}
+
+
+def membership_waic(z: np.ndarray, draws: dict, n_threads: int = config.N_THREADS) -> dict:
+    """Membership-marginal WAIC, with the importance-sampling noise measured on replicated draws."""
+    log_likelihood = marginal_loglik(z, draws, n_threads=n_threads)
+    replicated = np.arange(0, len(log_likelihood), config.WAIC_REPLICATE_EVERY)
+    second = marginal_loglik(z, draws, seed=config.SEED + 10_000_019, n_threads=n_threads, indices=replicated)
+    noise_variance = 0.5 * ((log_likelihood[replicated] - second) ** 2).mean(axis=0)
+    score = waic(log_likelihood, noise_variance)
+    score["noise_penalty"] = float(noise_variance.sum())
+    return score

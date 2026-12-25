@@ -38,7 +38,7 @@ def fit_one(name: str, n_patterns: int, z: np.ndarray) -> dict:
         for chain in range(config.N_CHAINS)
     ]
     draws = pm_model.align_labels(pm_model.combine_chains(chains))
-    score = pm_model.waic(pm_model.marginal_loglik(z, draws, n_threads=1))
+    score = pm_model.membership_waic(z, draws, n_threads=1)
     path = fit_path(name, n_patterns)
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(path.stem + ".partial.npz")
@@ -63,7 +63,7 @@ def load_fit(name: str, n_patterns: int) -> dict:
         raise FileNotFoundError(f"no fit for {name} with K={n_patterns}; run `python -m exp.exp2` first")
     with np.load(fit_path(name, n_patterns)) as stored:
         fit = {key: stored[key] for key in DRAW_KEYS}
-        fit.update({key: float(stored[key]) for key in ("waic", "lppd", "penalty")})
+        fit.update({key: float(stored[key]) for key in ("waic", "lppd", "penalty", "noise_penalty")})
     fit["tickers"] = panel.index
     return fit
 

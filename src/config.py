@@ -131,10 +131,11 @@ STEP_LOG_GAMMA = 0.3  # initial random-walk s.d. of the latent log-gamma variabl
 STEP_LOG_A = 0.2  # initial random-walk s.d. of log a_k; not specified
 STEP_LOG_RHO = 0.1  # initial random-walk s.d. of log rho_k; not specified
 TARGET_ACCEPTANCE = 0.35  # burn-in step-size adaptation target; not specified
-WAIC_SAMPLES = 2000  # importance samples per fund and draw for the membership-marginal likelihood; not specified
+WAIC_SAMPLES = 1000  # importance samples per fund and draw for the membership-marginal likelihood; not specified
 WAIC_PRIOR_FRACTION = 0.1  # share of samples from the Dirichlet(a) prior (defensive mixture); not specified
 WAIC_KERNELS = 60  # posterior latent vectors of each fund used as proposal kernels; not specified
 WAIC_CONCENTRATIONS = (10.0, 40.0, 160.0)  # kernel concentrations, assigned cyclically; not specified
+WAIC_REPLICATE_EVERY = 20  # every n-th draw is estimated twice to measure importance-sampling noise; not specified
 
 # --- Held-out membership sampler (experiment 4, paper s. 3.4) ------------------------
 HELDOUT_DRAWS_PER_CHAIN = 75  # evenly spaced development draws per chain (S = 300), paper s. 3.4

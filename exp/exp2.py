@@ -23,7 +23,7 @@ def waic_table() -> pd.DataFrame:
             rows.append({
                 "window": name, "first_month": window[0], "last_month": window[1], "months": panel.shape[1],
                 "funds": panel.shape[0], "K": k, "waic_m": fit["waic"], "lppd": fit["lppd"],
-                "penalty": fit["penalty"], "selected": k == chosen, "paper_selected": k == reported.SELECTED_K[name],
+                "penalty": fit["penalty"], "noise_penalty": fit["noise_penalty"], "selected": k == chosen, "paper_selected": k == reported.SELECTED_K[name],
             })
     return pd.DataFrame(rows)
 
