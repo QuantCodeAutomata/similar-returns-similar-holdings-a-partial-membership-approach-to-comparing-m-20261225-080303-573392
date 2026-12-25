@@ -36,13 +36,19 @@ def industry_of_sic(sic: str | None, sic49: pd.DataFrame) -> str | None:
     return hit["abbrev"].iloc[0] if len(hit) else "Other"
 
 
-def fill_etf_cusips(etf_holdings: pd.DataFrame) -> pd.DataFrame:
-    """Give index-ETF positions reported without a CUSIP the one their issuer name carries elsewhere."""
-    cusip = usable_cusip(etf_holdings["cusip"])
-    name = etf_holdings["name"].str.upper().str.replace(r"[^A-Z0-9]", "", regex=True)
-    known = pd.DataFrame({"name": name, "cusip": cusip, "date": etf_holdings["report_date"]}).dropna()
-    latest = known.sort_values("date").drop_duplicates("name", keep="last").set_index("name")["cusip"]
-    return etf_holdings.assign(cusip=cusip.fillna(name.map(latest)))
+def fill_cusips_by_name(positions: pd.DataFrame, reference: pd.DataFrame, issuer_key) -> pd.Series:
+    """CUSIPs of ``positions``; missing ones take the latest CUSIP ``reference`` gives the issuer.
+
+    ``issuer_key`` maps an issuer name to its matching key. Companies domiciled
+    abroad are often reported without a CUSIP.
+    """
+    known = pd.DataFrame({
+        "key": reference["name"].map(issuer_key),
+        "cusip": usable_cusip(reference["cusip"]),
+        "date": reference["report_date"],
+    }).dropna()
+    latest = known[known["key"] != ""].sort_values("date").drop_duplicates("key", keep="last")
+    return usable_cusip(positions["cusip"]).fillna(positions["name"].map(issuer_key).map(latest.set_index("key")["cusip"]))
 
 
 def size_labels(etf_holdings: pd.DataFrame, etf_series: dict[str, str], date: pd.Timestamp) -> pd.Series:
@@ -66,7 +72,8 @@ def size_labels(etf_holdings: pd.DataFrame, etf_series: dict[str, str], date: pd
 def fund_weights(positions: pd.DataFrame, categories: pd.Series) -> dict:
     """Weights and coverage of one fund's long common-stock positions.
 
-    ``categories`` maps CUSIP to a size-and-industry category. Weights are value
+    ``categories`` maps CUSIP to a size-and-industry category; a ``label_cusip``
+    column, if present, identifies the company for that measure. Weights are value
     shares among the usable positions of each measure and sum to one; a measure
     is usable if it covers at least ``MIN_COVERAGE`` of long common-stock value.
     """
@@ -74,7 +81,8 @@ def fund_weights(positions: pd.DataFrame, categories: pd.Series) -> dict:
     total = positions["value"].sum()
     cusip = usable_cusip(positions["cusip"])
     result = {}
-    for measure, keys in (("group", cusip.map(categories)), ("stock", cusip)):
+    company = positions["label_cusip"] if "label_cusip" in positions else cusip
+    for measure, keys in (("group", company.map(categories)), ("stock", cusip)):
         by_key = positions["value"].groupby(keys).sum()  # NaN keys are dropped
         covered = by_key.sum()
         coverage = covered / total if total > 0 else 0.0

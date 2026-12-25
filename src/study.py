@@ -95,15 +95,15 @@ def snapshots() -> pd.DataFrame:
     )
     raw = holdings.latest_filing(raw)
     own = raw[raw["series_id"].isin(funds["series_id"])]
-    named = own.assign(cusip=holdings.usable_cusip(own["cusip"])).dropna(subset=["cusip"])
+    etf = raw[raw["series_id"].isin(etf_series.values())]
+    etf = etf.assign(cusip=holdings.fill_cusips_by_name(etf, etf, data_loader.normalize_issuer))
+    own = own.assign(label_cusip=holdings.fill_cusips_by_name(own, etf, data_loader.normalize_issuer))
+    named = own.assign(cusip=holdings.usable_cusip(own["cusip"]).fillna(own["label_cusip"])).dropna(subset=["cusip"])
     issuer_names = named.drop_duplicates("cusip").set_index("cusip")["name"].to_dict()
     sic49 = data_loader.load_sic49()
     codes = data_loader.load_cusip_sic(set(issuer_names), issuer_names)
     industry = pd.Series({c: holdings.industry_of_sic(s, sic49) for c, s in codes.items()}, dtype=object)
-    etf_holdings = holdings.fill_etf_cusips(raw[raw["series_id"].isin(etf_series.values())])
-    return holdings.build_snapshots(
-        own, funds["series_id"], etf_holdings, etf_series, industry.dropna()
-    )
+    return holdings.build_snapshots(own, funds["series_id"], etf, etf_series, industry.dropna())
 
 
 def families(sample: str) -> pd.Series:
